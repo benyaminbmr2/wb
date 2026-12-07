@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-07",
+    "name": "EmaD",
+    "donations": 1182031
+  },
+  {
     "date": "2026-12-04",
     "name": "EmaD",
     "donations": 665831
@@ -143,10 +148,5 @@
     "date": "2026-07-26",
     "name": "Clapped",
     "donations": 1018848
-  },
-  {
-    "date": "2026-07-24",
-    "name": "NEFEX〆WARRIOR",
-    "donations": 2106202
   }
 ]
