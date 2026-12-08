@@ -2,8 +2,8 @@ name: Update Clans Data
 
 on:
   schedule:
-    # every 3 hours
-    - cron: '0 */3 * * *'
+    # every hour at minute 17 (off the busy top of the hour; GitHub may delay/drop scheduled runs)
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 concurrency:
