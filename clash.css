@@ -2755,3 +2755,10 @@ th{
     display:block;
     margin:0 auto 4px;
 }
+
+/* Top Players table must stay visible on phones (portrait) */
+@media (max-width:768px){
+    .players-table{
+        display:table;
+    }
+}
