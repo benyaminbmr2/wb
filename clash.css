@@ -2771,3 +2771,29 @@ th{
     transform:none !important;
     z-index:auto !important;
 }
+
+/* World of Req modern theme */
+:root{--gold:#ffd700;--gold2:#ff8c00;--glass:rgba(10,15,40,.72);--line:rgba(255,215,0,.42)}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(rgba(3,6,20,.82),rgba(3,6,20,.88)),url("castle-bg.jpg") center/cover fixed no-repeat!important;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{color:var(--gold);text-shadow:0 0 22px rgba(255,215,0,.28)}
+a{color:var(--gold)}
+button,.btn,.hero-btn,.compare-btn-hero,.topplayers-btn,.open-btn,.back-btn{background:linear-gradient(135deg,var(--gold),var(--gold2))!important;color:#111!important;border:none!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 10px 26px rgba(255,140,0,.28);transition:.22s}
+button:hover,.btn:hover,.hero-btn:hover,.compare-btn-hero:hover,.topplayers-btn:hover,.open-btn:hover,.back-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,140,0,.38)}
+input,select,textarea{background:rgba(0,0,0,.55)!important;color:#fff!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:13px 18px!important;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 4px rgba(255,215,0,.18)}
+.card,.clan-card,.fame-card,.daily-champion,.top-clans-today,.activity-feed,.global-chat-box,.hero,.player-card,.profile-card,.stat-card,.info-item,.member-card,.compare-card,.chart-box,.clan-info,.stats-box{background:linear-gradient(145deg,rgba(255,215,0,.11),var(--glass))!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 18px 45px rgba(0,0,0,.45)!important;backdrop-filter:blur(10px)}
+table{border-collapse:separate;border-spacing:0 8px}
+thead th{background:linear-gradient(135deg,var(--gold),var(--gold2))!important;color:#111!important;padding:14px 10px!important;text-transform:uppercase;font-size:13px;letter-spacing:.4px}
+thead th:first-child{border-radius:14px 0 0 14px}
+thead th:last-child{border-radius:0 14px 14px 0}
+tbody tr{background:linear-gradient(145deg,rgba(255,215,0,.09),rgba(255,255,255,.04));transition:.2s}
+tbody tr:hover{background:linear-gradient(145deg,rgba(255,215,0,.18),rgba(255,255,255,.07))}
+tbody td{padding:13px 10px!important;color:#fff;border-top:1px solid rgba(255,215,0,.20);border-bottom:1px solid rgba(255,215,0,.20)}
+tbody td:first-child{border-left:1px solid rgba(255,215,0,.20);border-radius:14px 0 0 14px}
+tbody td:last-child{border-right:1px solid rgba(255,215,0,.20);border-radius:0 14px 14px 0}
+img{border-radius:12px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#070b1d}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--gold2));border-radius:999px}
+::selection{background:var(--gold);color:#111}
