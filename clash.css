@@ -2746,3 +2746,12 @@ th{
     font-size:20px;
     width:auto;
 }
+
+
+/* Town Hall icons in Top Players */
+.townhall-icon{
+    width:46px;
+    height:auto;
+    display:block;
+    margin:0 auto 4px;
+}
