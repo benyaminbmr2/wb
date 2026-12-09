@@ -335,6 +335,8 @@ dailyData.players[tag].currentDonations;
     dailyData.players[tag].donations24h = 0;
 
   });
+}
+
   let allPlayers = [];
 
 clans.forEach(clan => {
@@ -376,8 +378,6 @@ fs.writeFileSync(
         2
     )
 );
-
-}
 
 fs.writeFileSync(
   "clans.json",
