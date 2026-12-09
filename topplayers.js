@@ -7,9 +7,15 @@ async function loadTopPlayers() {
 
     try {
 
-        const response = await fetch("players.json", {
+        let response = await fetch("topplayers.json", {
             cache: "no-store"
         });
+
+        if (!response.ok) {
+            response = await fetch("players.json", {
+                cache: "no-store"
+            });
+        }
 
         if (!response.ok) {
             throw new Error("Players file not found");
