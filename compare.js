@@ -1,6 +1,6 @@
 let clans = [];
 
-fetch("clans.json")
+fetch("clans-lite.json")
 .then(r => r.json())
 .then(data => {
 
@@ -55,7 +55,7 @@ result.innerHTML = `
 <div class="vs-header">
 
     <div class="clan-side">
-        <img src="${clan1.logo}">
+        <img src="${clan1.logo}" alt="${clan1.name} logo" width="100" height="100">
         <h2>${clan1.name}</h2>
     </div>
 
@@ -64,7 +64,7 @@ result.innerHTML = `
     </div>
 
     <div class="clan-side">
-        <img src="${clan2.logo}">
+        <img src="${clan2.logo}" alt="${clan2.name} logo" width="100" height="100">
         <h2>${clan2.name}</h2>
     </div>
 
