@@ -174,9 +174,7 @@ body {
 </div>
 
 <script>
-
 const params = new URLSearchParams(window.location.search);
-
 const requestedTag = normalizeTag(params.get("tag") || "");
 
 function normalizeTag(tag) {
@@ -194,83 +192,42 @@ function escapeHTML(value) {
 }
 
 async function getJSON(file) {
-
-    const response = await fetch(file, {
-        cache: "no-store"
-    });
-
+    const response = await fetch(file, { cache: "no-store" });
     if (!response.ok) {
         throw new Error(file + " could not be loaded");
     }
-
     return response.json();
 }
 
 async function loadPlayer() {
-
     const container = document.getElementById("playerInfo");
 
     try {
-
         if (!requestedTag) {
             throw new Error("Player tag is missing");
         }
 
-        // LOAD PLAYER DATA
-
         const players = await getJSON("players.json");
-
-        let player = Array.isArray(players)
-            ? players.find(p =>
-                normalizeTag(p.tag) === requestedTag
-            )
-            : null;
-
-
-async function loadPlayer() {
-
-    const container = document.getElementById("playerInfo");
-
-    try {
-
-        if (!requestedTag) {
-            throw new Error("Player tag is missing");
-        }
-
-        // LOAD PLAYER DATA
-        const players = await getJSON("players.json");
-
         let player = Array.isArray(players)
             ? players.find(p => normalizeTag(p.tag) === requestedTag)
             : null;
 
-        // LOAD CLAN DATA
         let clans = [];
-
         try {
             clans = await getJSON("clans.json");
         } catch (error) {
             console.warn("Clans data unavailable:", error);
         }
-
         if (!Array.isArray(clans)) {
             clans = [];
         }
 
-        // FIND PLAYER IN CLAN MEMBERS
         let clanMember = null;
         let clanData = null;
 
         for (const clan of clans) {
-
-            const members = Array.isArray(clan.membersData)
-                ? clan.membersData
-                : [];
-
-            const found = members.find(member =>
-                normalizeTag(member.tag) === requestedTag
-            );
-
+            const members = Array.isArray(clan.membersData) ? clan.membersData : [];
+            const found = members.find(member => normalizeTag(member.tag) === requestedTag);
             if (found) {
                 clanMember = found;
                 clanData = clan;
@@ -278,14 +235,10 @@ async function loadPlayer() {
             }
         }
 
-        // FIND CLAN USING CLAN TAG
         if (!clanData && player?.clanTag) {
-            clanData = clans.find(clan =>
-                normalizeTag(clan.tag) === normalizeTag(player.clanTag)
-            );
+            clanData = clans.find(clan => normalizeTag(clan.tag) === normalizeTag(player.clanTag));
         }
 
-        // MERGE PLAYER DATA
         if (player && clanMember) {
             player = { ...clanMember, ...player };
         } else if (!player && clanMember) {
@@ -296,7 +249,6 @@ async function loadPlayer() {
             throw new Error("Player Not Found");
         }
 
-        // PLAYER DATA
         const name = escapeHTML(player.name || "Unknown Player");
         const tag = escapeHTML(player.tag || requestedTag);
         const townHall = Number(player.townHall) || 0;
@@ -305,34 +257,24 @@ async function loadPlayer() {
         const donations = player.donations ?? 0;
         const role = escapeHTML(player.role || "Member");
 
-        // CLAN INFO
-        const clanName = escapeHTML(
-            player.clanName || clanData?.name || "No Clan"
-        );
-
+        const clanName = escapeHTML(player.clanName || clanData?.name || "No Clan");
         const clanLogo =
             player.clanLogo ||
             clanData?.logo ||
             clanData?.badgeUrls?.medium ||
             clanData?.badgeUrls?.small ||
             "";
-
-        const safeLogo = /^https?:\/\//i.test(clanLogo)
-            ? escapeHTML(clanLogo)
-            : "";
+        const safeLogo = /^https?:\/\//i.test(clanLogo) ? escapeHTML(clanLogo) : "";
 
         const heroes = player.heroes || [];
         const troops = player.troops || [];
         const spells = player.spells || [];
         const equipment = player.heroEquipment || [];
 
-        // BUILD LISTS
         function buildList(items, icon) {
-
             if (!Array.isArray(items) || items.length === 0) {
                 return '<p>No information available.</p>';
             }
-
             return items.map(item => `
                 <div class="info-item">
                     ${icon} ${escapeHTML(item.name)}
@@ -342,190 +284,72 @@ async function loadPlayer() {
             `).join("");
         }
 
-        // CLASH PROFILE LINK
         const clashLink =
             "https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=" +
             encodeURIComponent(requestedTag);
 
-        // RENDER PROFILE
         container.className = "";
-
         container.innerHTML = `
-            ... (همان قالب HTML قبلی، بدون تغییر) ...
-        `;
-
-    } catch (error) {
-
-        console.error("Player Profile Error:", error);
-
-        container.className = "error";
-
-        container.innerHTML = `
-            <h2>Unable To Load Profile</h2>
-            <p>${escapeHTML(error.message)}</p>
-        `;
-    }
-}
-
-
-;
-        // PLAYER DATA
-        const name = escapeHTML(player.name || "Unknown Player");
-        const tag = escapeHTML(player.tag || requestedTag);
-        const townHall = Number(player.townHall) || 0;
-        const trophies = Number(player.trophies) || 0;
-        const level = player.expLevel ?? player.playerLevel ?? player.level ?? "-";
-        const donations = player.donations ?? 0;
-        const role = escapeHTML(player.role || "Member");
-
-        // CLAN INFO
-        const clanName = escapeHTML(
-            player.clanName || clanData?.name || "No Clan"
-        );
-
-        const clanLogo =
-            player.clanLogo ||
-            clanData?.logo ||
-            clanData?.badgeUrls?.medium ||
-            clanData?.badgeUrls?.small ||
-            "";
-
-        const safeLogo = /^https?:\/\//i.test(clanLogo)
-            ? escapeHTML(clanLogo)
-            : "";
-
-        const heroes = player.heroes || [];
-        const troops = player.troops || [];
-        const spells = player.spells || [];
-        const equipment = player.heroEquipment || [];
-
-
-        // BUILD LISTS
-
-        function buildList(items, icon) {
-
-            if (!Array.isArray(items) || items.length === 0) {
-                return '<p>No information available.</p>';
-            }
-
-            return items.map(item => `
-                <div class="info-item">
-                    ${icon} ${escapeHTML(item.name)}
-                    <br>
-                    <small>Level ${escapeHTML(item.level ?? "-")}</small>
-                </div>
-            `).join("");
-
-        }
-
-        // CLASH PROFILE LINK
-
-        const clashLink =
-            "https://link.clashofclans.com/en?action=OpenPlayerProfile&tag=" +
-            encodeURIComponent(requestedTag);
-
-        // RENDER PROFILE
-
-        container.className = "";
-
-        container.innerHTML = `
-
             <div class="profile-card">
-
                 ${safeLogo ? `
-                    <img
-                        src="${safeLogo}"
-                        class="clan-logo"
-                        alt="Clan Logo"
-                    >
+                    <img src="${safeLogo}" class="clan-logo" alt="Clan Logo">
                 ` : ""}
 
                 <h1>👤 ${name}</h1>
-
-                <div class="profile-tag">
-                    ${tag}
-                </div>
+                <div class="profile-tag">${tag}</div>
 
                 <div class="profile-stats">
-
                     <div class="stat-box">
                         <h3>🏰 Town Hall</h3>
                         <p>${townHall || "-"}</p>
                     </div>
-
                     <div class="stat-box">
                         <h3>⭐ Experience Level</h3>
                         <p>${escapeHTML(level)}</p>
                     </div>
-
                     <div class="stat-box">
                         <h3>🏆 Trophies</h3>
                         <p>${trophies.toLocaleString()}</p>
                     </div>
-
                     <div class="stat-box">
                         <h3>🎁 Donations</h3>
                         <p>${Number(donations).toLocaleString()}</p>
                     </div>
-
                     <div class="stat-box">
                         <h3>🛡 Clan</h3>
                         <p>${clanName}</p>
                     </div>
-
                     <div class="stat-box">
                         <h3>👑 Role</h3>
                         <p>${role}</p>
                     </div>
-
                 </div>
 
-                <a
-                    href="${clashLink}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="open-player-btn"
-                >
+                <a href="${clashLink}" target="_blank" rel="noopener noreferrer" class="open-player-btn">
                     🎮 Open In Clash Of Clans
                 </a>
 
                 <h2 class="section-title">👑 Heroes</h2>
-                <div class="info-list">
-                    ${buildList(heroes, "👑")}
-                </div>
+                <div class="info-list">${buildList(heroes, "👑")}</div>
 
                 <h2 class="section-title">⚔ Troops</h2>
-                <div class="info-list">
-                    ${buildList(troops, "⚔️")}
-                </div>
+                <div class="info-list">${buildList(troops, "⚔️")}</div>
 
                 <h2 class="section-title">✨ Spells</h2>
-                <div class="info-list">
-                    ${buildList(spells, "✨")}
-                </div>
+                <div class="info-list">${buildList(spells, "✨")}</div>
 
                 <h2 class="section-title">🛡 Hero Equipment</h2>
-                <div class="info-list">
-                    ${buildList(equipment, "🛡️")}
-                </div>
-
+                <div class="info-list">${buildList(equipment, "🛡️")}</div>
             </div>
-
         `;
-
-    } catch(error) {
-
+    } catch (error) {
         console.error("Player Profile Error:", error);
-
         container.className = "error";
-
         container.innerHTML = `
             <h2>Unable To Load Profile</h2>
             <p>${escapeHTML(error.message)}</p>
         `;
-
     }
-
 }
 
 loadPlayer();
@@ -534,4 +358,3 @@ loadPlayer();
 
 </body>
 </html>
-
