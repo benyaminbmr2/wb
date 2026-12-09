@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Compare Clans</title>
+<title>Compare Clans | World of Req</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Compare two Clash of Clans clans side by side on World of Req: members, points, war wins and donations.">
 <link rel="icon" type="image/png" href="favicon.png">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
 
@@ -369,6 +370,7 @@ th{
 </head>
 
 <body>
+<main>
     <a href="index.html" class="back-btn">
     ⬅ Back
 </a>
@@ -378,12 +380,14 @@ th{
 
 <div class="compare-container">
 
+    <label for="clan1">First clan</label>
     <select id="clan1" class="compare-select">
         <option>Select First Clan</option>
     </select>
 
     <div class="vs-text">⚔️</div>
 
+    <label for="clan2">Second clan</label>
     <select id="clan2" class="compare-select">
         <option>Select Second Clan</option>
     </select>
@@ -400,16 +404,17 @@ th{
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <div id="result"></div>
 
 <div class="chart-box">
 
-    <canvas id="compareChart"></canvas>
+    <canvas id="compareChart" role="img" aria-label="Clan comparison chart"></canvas>
 
 </div>
 
-<script src="compare.js"></script>
+<script defer src="compare.js?v=2"></script>
 
+</main>
 </body>
 </html>
