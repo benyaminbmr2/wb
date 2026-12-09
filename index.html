@@ -115,20 +115,59 @@ h1{
     <span class="trophy">🏆</span>
     TOP Clans
 </h2>
-<div class="search-box">
-
-    <input
-        type="text"
-        id="search"
-        placeholder="🔍 search Clan Tag..."
-        aria-label="Search clan by tag"
-    >
-
-    <button onclick="searchClan()">
-        Search
-    </button>
-
+<div class="player-search-wrap">
+  <div class="player-search-card">
+    <h2 class="player-search-title">⚔️ Clan Search</h2>
+    <p class="player-search-sub">Search any clan by name or clan tag</p>
+    <div class="player-search-row">
+      <input type="text" id="clanSearch" placeholder="🔍 Search clan name or tag..." aria-label="Search clan by name or tag" autocomplete="off">
+      <button type="button" onclick="searchClanModern()">Search</button>
+    </div>
+    <div id="clanResults" class="player-results"></div>
+  </div>
 </div>
+<script>
+let clanSearchData=null;
+let clanSearchPromise=null;
+function escapeClanHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadClanSearch(){
+  if(clanSearchData) return clanSearchData;
+  if(!clanSearchPromise){
+    clanSearchPromise=fetch("clans-lite.json").then(r=>{if(!r.ok)throw new Error("load failed");return r.json();}).then(data=>{clanSearchData=data;return data;});
+  }
+  return clanSearchPromise;
+}
+async function renderClanResults(){
+  const input=document.getElementById("clanSearch");
+  const box=document.getElementById("clanResults");
+  const q=input.value.trim().toLowerCase().replace(/^#/,"");
+  if(q.length<2){box.innerHTML="";return;}
+  box.innerHTML='<p class="player-search-empty">Searching clans...</p>';
+  try{
+    const data=await loadClanSearch();
+    const matches=data.filter(c=>c.name.toLowerCase().includes(q)||c.tag.toLowerCase().replace("#","").includes(q)).slice(0,8);
+    if(!matches.length){box.innerHTML='<p class="player-search-empty">No clan found. Try another name or tag.</p>';return;}
+    box.innerHTML=matches.map(c=>{
+      const tag=c.tag.replace("#","");
+      return `<a class="player-result" href="clan.html?tag=${encodeURIComponent(tag)}">
+        <img src="${escapeClanHTML(c.logo||"")}" alt="${escapeClanHTML(c.name)} logo" width="52" height="50" loading="lazy">
+        <span><b>${escapeClanHTML(c.name)}</b><small>${escapeClanHTML(c.tag)} · Level ${Number(c.level||0)} · ${Number(c.members||0)}/50 members</small></span>
+        <span class="trophies">🎁 ${Number(c.donations||0).toLocaleString()}</span>
+      </a>`;
+    }).join("");
+  }catch(e){
+    box.innerHTML='<p class="player-search-empty">Clan search could not load. Please try again.</p>';
+  }
+}
+async function searchClanModern(){
+  await renderClanResults();
+  const first=document.querySelector("#clanResults .player-result");
+  if(first) window.location.href=first.href;
+}
+document.getElementById("clanSearch").addEventListener("input",renderClanResults);
+document.getElementById("clanSearch").addEventListener("focus",loadClanSearch);
+document.getElementById("clanSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchClanModern();});
+</script>
 
 <style>
 .player-search-wrap{max-width:760px;margin:18px auto 26px;padding:0 16px;position:relative;z-index:30}
