@@ -1,5 +1,5 @@
-const CACHE = "world-of-req-v2";
-const ASSETS = ["./","./index.html","./clan.html","./compare.html","./topplayers.html","./player.html","./wars.html","./guide.html","./clash.css?v=12","./clash.js?v=3","./favicon.png","./logo.png","./castle-bg.jpg","./manifest.json"];
+const CACHE = "world-of-req-v3";
+const ASSETS = ["./","./index.html","./clan.html","./compare.html","./topplayers.html","./player.html","./wars.html","./guide.html","./clash.css?v=12","./clash.js?v=4","./favicon.png","./logo.png","./castle-bg.jpg","./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
