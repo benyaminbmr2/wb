@@ -30,57 +30,109 @@ if(fs.existsSync(dailyFile)){
   );
 }
 
+
 const clanTags = [
   "#8CQYYLVP",
-"#2LRGVCJCP",
-"#G0Q80CR9",
-"#2YU9YPQUL",
-"#2Y92YL0J8",
-"#828CQLV",
-"#2R8YR9R0Q",
-"#22UJJP9PC",
-"#2G0Q2VPRV",
-"#2LCLCG9J2",
-"#PR8C9JRL",
-"#L0UJG2J9",
-"#P98QRCYL",
-"#2QLPR92LC",
-"#L9VP28R0",
-"#PCP0CQJG",
-"#2YL8YPG8L",
-"#29L20PJVU",
-"#2L90VC9L0",
-"#C09PYRPQ",
-"#2JLCGR00Y",
-"#8P2QG08P",
-"#YGUCR8GG",
-"#89R889VG",
-"#2Q9VVV0LR",
-"#9PR2L8C",
-"#YGR9P89",
-"#2YC9YPLLJ",
-"#RYPU0G2C",
-"#2RCPLPLCP",
-"#2GVLJYRUY",
-"#2VRJ02Y9",
-"#29LJ8PG8G",
-"#20UYV9GCR",
-"#2QQL0YLGV",
-"#2UC9VGLP",
-"#V2Y8YVLC",
-"#2Q2GLGVY2",
-"#2YUV0JJJ9",
-"#2QLRG88VC",
-"#YRPJ280Y",
-"#98UY220C",
-"#JVVRLG0",
-"#PVCLGR82",
-"#VG0VUVYP",
-"#P9LJC89Y",
-"#2YR29GJ80",
-"#QJQY0GUR",
-"#2YGGJJL9C",
-"#UL8R2Q"
+  "#G0Q80CR9",
+  "#2YU9YPQUL",
+  "#GPV82J",
+  "#2Y92YL0J8",
+  "#2R8YR9R0Q",
+  "#22UJJP9PC",
+  "#2G0Q2VPRV",
+  "#L0UJG2J9",
+  "#VVJCY9J",
+  "#PR8C9JRL",
+  "#LGV0CCRR",
+  "#2CQCVCVCV",
+  "#2LLJPCUJ2",
+  "#C09PYRPQ",
+  "#2L90VC9L0",
+  "#YGUCR8GG",
+  "#89R889VG",
+  "#9PR2L8C",
+  "#YGR9P89",
+  "#C9YVPLL9",
+  "#C2QQR0QC",
+  "#RYPU0G2C",
+  "#2GVLJYRUY",
+  "#2VRJ02Y9",
+  "#29LJ8PG8G",
+  "#20UYV9GCR",
+  "#2QQL0YLGV",
+  "#V2Y8YVLC",
+  "#2UC9VGLP",
+  "#2Q2GLGVY2",
+  "#2QQ0GYY0R",
+  "#2YUV0JJJ9",
+  "#98UY220C",
+  "#2QLRG88VC",
+  "#YRPJ280Y",
+  "#29CL0VGLJ",
+  "#2G00RLYGP",
+  "#VG0VUVYP",
+  "#2QGC08CPP",
+  "#29098JCLQ",
+  "#QLVR0LCC",
+  "#2LVQVRVCC",
+  "#2QRLG0PJ8",
+  "#2QJVV02PQ",
+  "#2YR29GJ80",
+  "#QJQY0GUR",
+  "#2G80Q2GLP",
+  "#2YUUJLVYY",
+  "#CVPU820Y",
+  "#GGY8PQY8",
+  "#2PUVJUULP",
+  "#2G9R8JVL0",
+  "#2QGYYJPC2",
+  "#RCLC09RQ",
+  "#2QLVCUPYY",
+  "#299RLRG9C",
+  "#2G2RCYGJQ",
+  "#2LVGCCVQV",
+  "#YJRCGJ9Y",
+  "#2LY2Y9Q9C",
+  "#2LPYVVL2U",
+  "#2R92JRYYR",
+  "#GLU8LPVJ",
+  "#YJ9JCQVC",
+  "#29CC2QU9Y",
+  "#2QYPU299U",
+  "#2JQPGRPVC",
+  "#2PRJVJJRQ",
+  "#2QLLG0PPU",
+  "#29VPJGUGV",
+  "#2GRV9CRJL",
+  "#2GRRQQL8U",
+  "#2RY8QP2R2",
+  "#2Y80G8GPY",
+  "#2JJQU0UU9",
+  "#2G8L89QV8",
+  "#2G92RVGGV",
+  "#2QR9CUQ8Y",
+  "#2LY98PYYQ",
+  "#2G82CPJRY",
+  "#2GQ9Q9Q0Y",
+  "#99QQ8LP9",
+  "#2U2U88CYG",
+  "#2GPJ2QG9Q",
+  "#2YU222P09",
+  "#29YUJRLPL",
+  "#LG0YPJP9",
+  "#2L280UGGU",
+  "#2GPPQP802",
+  "#2C20892LG",
+  "#2QUU222GC",
+  "#2R9QPP9YR",
+  "#22G009PYQ",
+  "#2R2CCG0PL",
+  "#2R90CG90G",
+  "#2QGG08G09",
+  "#2PPYCJPVY",
+  "#JPPC8Q2Q",
+  "#2QJJ0PGQL"
+
 
 ]
 
@@ -91,16 +143,24 @@ async function updateClans() {
 
     for (const tag of clanTags) {
 
-      console.log("Loading clan:", tag);
+  console.log("Loading clan:", tag);
 
-      const response = await axios.get(
-        `${API_BASE}/clans/%23${tag}`,
+  const cleanTag = tag.replace(/^#/, "");
+
+  const response = await axios.get(
+    `${API_BASE}/clans/${encodeURIComponent("#" + cleanTag)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${TOKEN}`
+      }
+    }
+  );
         {
           headers: {
             Authorization: `Bearer ${TOKEN}`
           }
         }
-      );
+    
 
       let totalDonations = 0;
       let membersData = [];
