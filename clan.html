@@ -8,8 +8,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://api-assets.clashofclans.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="image" href="castle-bg.jpg">
-<link rel="preload" as="fetch" href="clans-members-lite.json" crossorigin>
+<link rel="preload" as="fetch" href="clans-members-lite.json" fetchpriority="high">
 
 <style>
 body{
@@ -620,9 +619,11 @@ canvas{max-width:920px!important;max-height:360px!important;margin:0 auto!import
 #clanInfo{min-height:70vh}
 .member-card{content-visibility:auto;contain-intrinsic-size:auto 220px}
 .chart-box{content-visibility:auto;contain-intrinsic-size:auto 440px}
+body:not(.bg-ready){background:linear-gradient(rgba(3,6,20,.92),rgba(3,6,20,.96))!important}
 @media (max-width:768px){
   body{background-attachment:scroll!important}
-  .member-card,.chart-box,.top-player-card,.war-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .card,.member-card,.chart-box,.top-player-card,.war-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .big-logo,.daily-champion-card{animation:none!important}
 }
 </style>
 <link rel="manifest" href="manifest.json">
@@ -813,7 +814,7 @@ function getBadge(player){
 
 
     <div class="card">
-        <img src="${clanLogo}" alt="${clan.name} logo" width="160" height="160" class="big-logo" fetchpriority="high" decoding="async">
+        <img src="${clanLogo}" alt="${clan.name} logo" width="160" height="160" class="big-logo" fetchpriority="low" decoding="async">
         <h1>${clan.name}</h1>
         
         <div class="clan-description">
@@ -1135,7 +1136,7 @@ function copyTag(tag){
 </script>
 </main>
 <script>
-window.addEventListener('load',()=>{ setTimeout(()=>{
+window.addEventListener('load',()=>{ document.body.classList.add('bg-ready'); setTimeout(()=>{
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(reg=>{
     function showUpdate(worker){

@@ -11,8 +11,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 
 <link rel="preconnect" href="https://api-assets.clashofclans.com" crossorigin>
-<link rel="preload" as="image" href="castle-bg.jpg">
-<link rel="preload" as="fetch" href="player-index.json" crossorigin>
+<link rel="preload" as="fetch" href="player-index.json" fetchpriority="high">
 <link rel="preload" as="style" href="clash.css?v=11" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="clash.css?v=11"></noscript>
 
@@ -175,9 +174,10 @@ button,.back-btn{background:linear-gradient(135deg,var(--gold),var(--gold2))!imp
 img{border-radius:12px}
 #playerInfo{min-height:60vh}
 .info-list{content-visibility:auto;contain-intrinsic-size:auto 300px}
+body:not(.bg-ready){background:linear-gradient(rgba(3,6,20,.92),rgba(3,6,20,.96))!important}
 @media (max-width:768px){
   body{background-attachment:scroll!important}
-  .stat-box,.info-item{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .profile-card,.stat-box,.info-item{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
 </style>
 <link rel="manifest" href="manifest.json">
@@ -300,7 +300,7 @@ async function loadPlayer() {
         container.innerHTML = `
             <div class="profile-card">
                 ${safeLogo ? `
-                    <img src="${safeLogo}" class="clan-logo" alt="Clan Logo" width="100" height="100" fetchpriority="high" decoding="async">
+                    <img src="${safeLogo}" class="clan-logo" alt="Clan Logo" width="100" height="100" fetchpriority="low" decoding="async">
                 ` : ""}
 
                 <h1>👤 ${name}</h1>
@@ -309,7 +309,7 @@ async function loadPlayer() {
                 <div class="profile-stats">
                     <div class="stat-box">
                         <h3>🏰 Town Hall</h3>
-                        ${townHall ? `<img src="images/townhall/th${townHall}.png" alt="Town Hall ${townHall}" title="Town Hall ${townHall}" width="84" height="80" decoding="async" style="width:84px;height:auto;display:block;margin:6px auto" onerror="this.style.display='none'">` : ""}
+                        ${townHall ? `<img src="images/townhall/th${townHall}.png" alt="Town Hall ${townHall}" title="Town Hall ${townHall}" width="84" height="80" loading="lazy" fetchpriority="low" decoding="async" style="width:84px;height:auto;display:block;margin:6px auto" onerror="this.style.display='none'">` : ""}
                         <p>${townHall ? "TH" + townHall : "-"}</p>
                     </div>
                     <div class="stat-box">
@@ -367,7 +367,7 @@ loadPlayer();
 
 </main>
 <script>
-window.addEventListener('load',()=>{ setTimeout(()=>{
+window.addEventListener('load',()=>{ document.body.classList.add('bg-ready'); setTimeout(()=>{
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(reg=>{
     function showUpdate(worker){
