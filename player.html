@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Player Profile | World of Req</title>
+<meta name="description" content="Clash of Clans player profile on World of Req: Town Hall, trophies, heroes, troops, spells and hero equipment.">
 <link rel="icon" type="image/png" href="favicon.png">
 
 <link rel="stylesheet" href="clash.css">
@@ -161,6 +162,7 @@ body {
 </head>
 
 <body>
+<main>
 
 <a href="topplayers.html" class="back-btn">
 ⬅ Back To Rankings
@@ -208,42 +210,24 @@ async function loadPlayer() {
             throw new Error("Player tag is missing");
         }
 
-        const players = await getJSON("players.json");
-        let player = Array.isArray(players)
-            ? players.find(p => normalizeTag(p.tag) === requestedTag)
-            : null;
+        const playerIndex = await getJSON("player-index.json");
+        const clanTag = playerIndex[requestedTag];
 
-        let clans = [];
-        try {
-            clans = await getJSON("clans.json");
-        } catch (error) {
-            console.warn("Clans data unavailable:", error);
-        }
-        if (!Array.isArray(clans)) {
-            clans = [];
-        }
-
-        let clanMember = null;
         let clanData = null;
+        let player = null;
 
-        for (const clan of clans) {
-            const members = Array.isArray(clan.membersData) ? clan.membersData : [];
-            const found = members.find(member => normalizeTag(member.tag) === requestedTag);
-            if (found) {
-                clanMember = found;
-                clanData = clan;
-                break;
+        if (clanTag) {
+            clanData = await getJSON("clans-detail/" + clanTag + ".json");
+            const members = Array.isArray(clanData.membersData) ? clanData.membersData : [];
+            player = members.find(member => normalizeTag(member.tag) === requestedTag) || null;
+            if (player) {
+                player = {
+                    ...player,
+                    clanName: clanData.name,
+                    clanTag: clanData.tag,
+                    clanLogo: clanData.logo
+                };
             }
-        }
-
-        if (!clanData && player?.clanTag) {
-            clanData = clans.find(clan => normalizeTag(clan.tag) === normalizeTag(player.clanTag));
-        }
-
-        if (player && clanMember) {
-            player = { ...clanMember, ...player };
-        } else if (!player && clanMember) {
-            player = clanMember;
         }
 
         if (!player) {
@@ -278,9 +262,9 @@ async function loadPlayer() {
             }
             return items.map(item => `
                 <div class="info-item">
-                    ${icon} ${escapeHTML(item.name)}
+                    ${icon} ${escapeHTML(Array.isArray(item) ? item[0] : item.name)}
                     <br>
-                    <small>Level ${escapeHTML(item.level ?? "-")}</small>
+                    <small>Level ${escapeHTML(Array.isArray(item) ? item[1] : (item.level ?? "-"))}</small>
                 </div>
             `).join("");
         }
@@ -358,5 +342,6 @@ loadPlayer();
 
 </script>
 
+</main>
 </body>
 </html>

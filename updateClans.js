@@ -400,6 +400,43 @@ fs.writeFileSync(
   })))
 );
 
+fs.mkdirSync("clans-detail", { recursive: true });
+
+const playerIndex = {};
+
+clans.forEach(clan => {
+    const clanTag = clan.tag.replace("#", "");
+    fs.writeFileSync(
+        "clans-detail/" + clanTag + ".json",
+        JSON.stringify({
+            name: clan.name,
+            tag: clan.tag,
+            logo: clan.logo,
+            membersData: clan.membersData.map(member => ({
+                name: member.name,
+                tag: member.tag,
+                role: member.role,
+                townHall: member.townHall,
+                trophies: member.trophies,
+                donations: member.donations,
+                expLevel: member.expLevel,
+                heroes: (member.heroes || []).map(x => [x.name, x.level]),
+                troops: (member.troops || []).map(x => [x.name, x.level]),
+                spells: (member.spells || []).map(x => [x.name, x.level]),
+                heroEquipment: member.heroEquipment
+            }))
+        })
+    );
+    clan.membersData.forEach(member => {
+        playerIndex[member.tag.replace("#", "")] = clanTag;
+    });
+});
+
+fs.writeFileSync(
+    "player-index.json",
+    JSON.stringify(playerIndex)
+);
+
 fs.writeFileSync(
   "clans-members-lite.json",
   JSON.stringify(clans.map(clan => ({
