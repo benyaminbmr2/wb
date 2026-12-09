@@ -594,6 +594,13 @@ table a{color:#ffd700!important;text-decoration:none;font-weight:800}
 canvas{max-width:920px!important;max-height:360px!important;margin:0 auto!important;display:block}
 .daily-champion-name{color:#fff!important;font-size:30px!important;font-weight:900!important;text-shadow:0 0 20px rgba(255,215,0,.55)}
 .daily-champion-card h2,.daily-champion-card h3{color:#ffd700!important}
+</style><style>
+.top-players-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:920px;margin:22px auto}
+.top-player-card{background:linear-gradient(145deg,rgba(255,215,0,.14),rgba(10,15,40,.72));border:1px solid rgba(255,215,0,.45);border-radius:24px;padding:22px;text-align:center;box-shadow:0 18px 45px rgba(0,0,0,.45);backdrop-filter:blur(10px);transition:.25s}
+.top-player-card:hover{transform:translateY(-4px);border-color:#ffd700}
+.top-player-card h2{margin:0 0 10px;color:#ffd700;font-size:21px}
+.top-player-card .top-name{color:#fff;font-size:26px;font-weight:900;text-shadow:0 0 18px rgba(255,215,0,.45)}
+.top-player-card .top-value{display:inline-block;margin-top:10px;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:8px 18px;font-weight:900}
 </style></head>
 <body>
 <main>
@@ -853,13 +860,18 @@ function getBadge(player){
         
 
 
-        <hr>
-
-        <h2>🏆 Top Donator (All Time)</h2>
-        <p>${topDonator.name} (${topDonator.donations})</p>
-
-        <h2>🏆 Top Trophy Player</h2>
-        <p>${topPlayer.name} (${topPlayer.trophies})</p>
+        <div class="top-players-grid">
+          <div class="top-player-card">
+            <h2>🏆 Top Donator (All Time)</h2>
+            <div class="top-name">${topDonator.name}</div>
+            <span class="top-value">🎁 ${Number(topDonator.donations||0).toLocaleString()} Donations</span>
+          </div>
+          <div class="top-player-card">
+            <h2>🏆 Top Trophy Player</h2>
+            <div class="top-name">${topPlayer.name}</div>
+            <span class="top-value">🏆 ${Number(topPlayer.trophies||0).toLocaleString()} Trophies</span>
+          </div>
+        </div>
 <div class="daily-champion-card">
 
     <h2>👑 Daily Champion 👑</h2>
