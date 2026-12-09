@@ -2762,3 +2762,12 @@ th{
         display:table;
     }
 }
+
+/* Rank badges inside Top Players table: never absolute, any screen size */
+.players-table .rank-badge{
+    position:static !important;
+    left:auto !important;
+    top:auto !important;
+    transform:none !important;
+    z-index:auto !important;
+}
