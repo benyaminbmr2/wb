@@ -747,7 +747,7 @@ index === 0
     </td>
 
     <td>${member.role}</td>
-    <td><img src="images/townhall/th${member.townHall}.png" alt="Town Hall ${member.townHall}" title="Town Hall ${member.townHall}" loading="lazy" width="42" height="40" style="width:42px;height:auto;display:block;margin:0 auto 3px" onerror="this.style.display='none'">TH${member.townHall}</td>
+    <td><img src="images/townhall/th${member.townHall}.png" alt="Town Hall ${member.townHall}" title="Town Hall ${member.townHall}" loading="lazy" fetchpriority="low" width="42" height="40" style="width:42px;height:auto;display:block;margin:0 auto 3px" onerror="this.style.display='none'">TH${member.townHall}</td>
     <td>${member.trophies}</td>
     <td>${member.donations}</td>
     <td>${member.expLevel}</td>
@@ -799,7 +799,7 @@ function getBadge(player){
     </h3>
 
     <p>🎖 Role: ${member.role}</p>
-    <p><img src="images/townhall/th${member.townHall}.png" alt="Town Hall ${member.townHall}" loading="lazy" width="52" height="50" style="width:52px;height:auto;vertical-align:middle" onerror="this.style.display='none'"> TH${member.townHall}</p>
+    <p><img src="images/townhall/th${member.townHall}.png" alt="Town Hall ${member.townHall}" loading="lazy" fetchpriority="low" width="52" height="50" style="width:52px;height:auto;vertical-align:middle" onerror="this.style.display='none'"> TH${member.townHall}</p>
     <p>🏆 Trophies: ${member.trophies}</p>
     <p>🎁 Donations: ${member.donations}</p>
     <p>⭐ Level: ${member.expLevel}</p>
@@ -892,13 +892,13 @@ function getBadge(player){
           <h2>⚔️ Clan War</h2>
           <div class="war-vs">
             <div class="war-clan">
-              <img src="${clanLogo}" alt="${clan.name} logo" width="92" height="92" loading="lazy" decoding="async">
+              <img src="${clanLogo}" alt="${clan.name} logo" width="92" height="92" loading="lazy" fetchpriority="low" decoding="async">
               <div class="war-name">${clan.name}</div>
               <div class="war-tag">${clan.tag}</div>
             </div>
             <div class="war-score">⭐ ${clan.war.clanStars} - ${clan.war.opponent.stars} ⭐</div>
             <div class="war-clan">
-              <img src="${(clan.war.opponent.logo || "").replace("/badges/512/", "/badges/200/")}" alt="${clan.war.opponent.name} logo" width="92" height="92" loading="lazy" decoding="async">
+              <img src="${(clan.war.opponent.logo || "").replace("/badges/512/", "/badges/200/")}" alt="${clan.war.opponent.name} logo" width="92" height="92" loading="lazy" fetchpriority="low" decoding="async">
               <div class="war-name">${clan.war.opponent.name}</div>
               <div class="war-tag">${clan.war.opponent.tag} · Level ${clan.war.opponent.level || "-"}</div>
             </div>
