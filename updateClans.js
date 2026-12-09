@@ -247,7 +247,37 @@ membersData.reduce(
   0
 );
 
+      let war = null;
+      try {
+        const warResponse = await axios.get(
+          `${API_BASE}/clans/${encodeURIComponent("#" + cleanTag)}/currentwar`,
+          { headers: { Authorization: `Bearer ${TOKEN}` } }
+        );
+        const w = warResponse.data;
+        if (w && w.state && w.state !== "notInWar" && w.opponent) {
+          war = {
+            state: w.state,
+            teamSize: w.teamSize,
+            startTime: w.startTime,
+            endTime: w.endTime,
+            clanStars: w.clan?.stars || 0,
+            clanDestruction: w.clan?.destructionPercentage || 0,
+            opponent: {
+              name: w.opponent.name,
+              tag: w.opponent.tag,
+              level: w.opponent.clanLevel,
+              logo: w.opponent.badgeUrls?.large || w.opponent.badgeUrls?.medium || "",
+              stars: w.opponent.stars || 0,
+              destruction: w.opponent.destructionPercentage || 0
+            }
+          };
+        }
+      } catch (err) {
+        console.log("War not available:", tag);
+      }
+
       clans.push({
+        war: war,
         name: response.data.name,
         tag: response.data.tag,
         description: response.data.description,
@@ -467,6 +497,7 @@ fs.writeFileSync(
     donations24h: clan.donations24h || 0,
     logo: clan.logo,
     leader: clan.leader,
+    war: clan.war || null,
     membersData: clan.membersData.map(member => ({
       name: member.name,
       tag: member.tag,

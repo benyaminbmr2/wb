@@ -601,6 +601,16 @@ canvas{max-width:920px!important;max-height:360px!important;margin:0 auto!import
 .top-player-card h2{margin:0 0 10px;color:#ffd700;font-size:21px}
 .top-player-card .top-name{color:#fff;font-size:26px;font-weight:900;text-shadow:0 0 18px rgba(255,215,0,.45)}
 .top-player-card .top-value{display:inline-block;margin-top:10px;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:8px 18px;font-weight:900}
+</style><style>
+.war-card{max-width:920px;margin:22px auto;background:linear-gradient(145deg,rgba(255,80,80,.14),rgba(10,15,40,.74));border:1px solid rgba(255,120,120,.5);border-radius:24px;padding:24px;text-align:center;box-shadow:0 18px 45px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+.war-card h2{color:#ffd700;margin:0 0 14px}
+.war-vs{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.war-clan img{width:92px;height:92px;object-fit:contain}
+.war-clan .war-name{color:#fff;font-size:22px;font-weight:900}
+.war-clan .war-tag{color:#ddd}
+.war-score{color:#ffd700;font-size:34px;font-weight:900}
+.war-state{display:inline-block;margin-top:14px;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:9px 20px;font-weight:900}
+.war-card a{color:#ffd700;text-decoration:none}
 </style></head>
 <body>
 <main>
@@ -860,6 +870,29 @@ function getBadge(player){
         
 
 
+        ${clan.war && clan.war.opponent ? `
+        <div class="war-card">
+          <h2>⚔️ Clan War</h2>
+          <div class="war-vs">
+            <div class="war-clan">
+              <img src="${clan.logo}" alt="${clan.name} logo" width="92" height="92">
+              <div class="war-name">${clan.name}</div>
+              <div class="war-tag">${clan.tag}</div>
+            </div>
+            <div class="war-score">⭐ ${clan.war.clanStars} - ${clan.war.opponent.stars} ⭐</div>
+            <div class="war-clan">
+              <img src="${clan.war.opponent.logo}" alt="${clan.war.opponent.name} logo" width="92" height="92">
+              <div class="war-name">${clan.war.opponent.name}</div>
+              <div class="war-tag">${clan.war.opponent.tag} · Level ${clan.war.opponent.level || "-"}</div>
+            </div>
+          </div>
+          <span class="war-state">${clan.war.state === "inWar" ? "🔥 War In Progress" : clan.war.state === "preparation" ? "⏳ Preparation Day" : "🏁 War Ended"} · ${clan.war.teamSize} vs ${clan.war.teamSize}</span>
+          <p>Destruction: ${Number(clan.war.clanDestruction||0).toFixed(1)}% - ${Number(clan.war.opponent.destruction||0).toFixed(1)}%</p>
+        </div>` : `
+        <div class="war-card">
+          <h2>⚔️ Clan War</h2>
+          <p>This clan is not in a war right now.</p>
+        </div>`}
         <div class="top-players-grid">
           <div class="top-player-card">
             <h2>🏆 Top Donator (All Time)</h2>
