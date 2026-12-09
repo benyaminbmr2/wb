@@ -658,7 +658,7 @@ index === 0
     </td>
 
     <td>${member.role}</td>
-    <td>${member.townHall}</td>
+    <td><img src="images/townhall/th${member.townHall}.png" alt="Town Hall ${member.townHall}" title="Town Hall ${member.townHall}" loading="lazy" style="width:42px;height:auto;display:block;margin:0 auto 3px" onerror="this.style.display='none'">TH${member.townHall}</td>
     <td>${member.trophies}</td>
     <td>${member.donations}</td>
     <td>${member.expLevel}</td>
@@ -710,7 +710,7 @@ function getBadge(player){
     </h3>
 
     <p>🎖 Role: ${member.role}</p>
-    <p>🏰 TH: ${member.townHall}</p>
+    <p><img src="images/townhall/th${member.townHall}.png" alt="Town Hall ${member.townHall}" loading="lazy" style="width:52px;height:auto;vertical-align:middle" onerror="this.style.display='none'"> TH${member.townHall}</p>
     <p>🏆 Trophies: ${member.trophies}</p>
     <p>🎁 Donations: ${member.donations}</p>
     <p>⭐ Level: ${member.expLevel}</p>
