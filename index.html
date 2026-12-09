@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>World of Req | Top Clash of Clans Clan Ranking</title>
@@ -15,7 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="clash.css">
-<img src="logo.png" loading="lazy" class="site-logo">
+</head>
+<body>
+<img src="logo.png" alt="World of Req logo" width="120" height="120" class="site-logo">
 <div id="dailyChampion" class="daily-champion">
     Loading Daily Champion...
 </div>
@@ -83,55 +85,29 @@ h1{
 }
 </style>
 
-</head>
-<script>
-window.addEventListener("load",()=>{
-
-    setTimeout(()=>{
-
-        const splash =
-        document.getElementById(
-            "splash-screen"
-        );
-
-        splash.style.opacity = "0";
-
-        setTimeout(()=>{
-            splash.style.display =
-            "none";
-        },1000);
-
-    },3000);
-
-});
-</script>
-<body>
-
-    
-
-</div>
-<h1 class="h1-c">Top Donation Clans</h1>
+<h2 class="h1-c">Top Donation Clans</h2>
 
 <div class="cool-line"></div>
 <div class="top-clans-today">
 
     <h2>📈 Donation Growth Chart </h2>
 
-    <canvas id="donationChart"></canvas>
+    <canvas id="donationChart" role="img" aria-label="Donation growth chart for top clans today"></canvas>
 
 </div>
 <div id="clanCards"></div>
 
-<h1 class="h-w">
+<h2 class="h-w">
     <span class="trophy">🏆</span>
     TOP Clans
-</h1>
+</h2>
 <div class="search-box">
 
     <input
         type="text"
         id="search"
         placeholder="🔍 search Clan Tag..."
+        aria-label="Search clan by tag"
     >
 
     <button onclick="searchClan()">
@@ -143,14 +119,14 @@ window.addEventListener("load",()=>{
 <table>
     <thead>
         <tr>
-            <th>Rank</th>
-            <th>Clan</th>
-            <th>Level</th>
-            <th>Members</th>
-            <th>Points</th>
-            <th>warWins</th>
-            <th>Donations</th>
-            <th>Open</th>
+            <th scope="col">Rank</th>
+            <th scope="col">Clan</th>
+            <th scope="col">Level</th>
+            <th scope="col">Members</th>
+            <th scope="col">Points</th>
+            <th scope="col">warWins</th>
+            <th scope="col">Donations</th>
+            <th scope="col">Open</th>
         </tr>
     </thead>
 
@@ -160,11 +136,11 @@ window.addEventListener("load",()=>{
 <br><div class="cool-line"></div>
 <section class="hero">
 
-    <h1 class="h-w">
+    <h2 class="h-w">
     <span>⚔️</span>
     Welcome to World Of Req
     <span>⚔️</span>
-</h1>
+</h2>
 
     <h3 class="nameclub">
         The Ultimate Clash of Clans Clan Ranking Platform
@@ -221,7 +197,7 @@ share strategies, recruit players and build your empire.
 </div>
 </section>
 </p>
-<button id="menuBtn">⋮</button>
+<button id="menuBtn" aria-label="Open about menu">⋮</button>
 
 
 
@@ -234,21 +210,21 @@ share strategies, recruit players and build your empire.
 
 <div class="social-links">
 
-    <a href="https://www.instagram.com/donator_wolf" target="_blank">
+    <a href="https://www.instagram.com/donator_wolf" target="_blank" rel="noopener">
         <i class="fa-brands fa-instagram"></i>
         <p>site owner</p>
         
     </a>
 
-    <a href="https://t.me/Benyamin_BMR" target="_blank">
+    <a href="https://t.me/Benyamin_BMR" target="_blank" rel="noopener">
         <i class="fa-brands fa-telegram"></i>
         <p>builder</p>
     </a>
-        <a href="https://www.instagram.com/world_of_req_official" target="_blank">
+        <a href="https://www.instagram.com/world_of_req_official" target="_blank" rel="noopener">
         <i class="fa-brands fa-instagram"></i>
         <p>Website page</p>
     </a>
-    <a href="https://t.me/worldofreq" target="_blank">
+    <a href="https://t.me/worldofreq" target="_blank" rel="noopener">
         <i class="fa-brands fa-telegram"></i>
         <p>World Of Req</p>
     </a>
@@ -286,7 +262,7 @@ document.onclick = () => {
 <!-- rebuild -->
 
 </script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="clash.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script defer src="clash.js?v=2"></script>
 </body>
 </html>
