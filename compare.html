@@ -462,5 +462,26 @@ table a{color:#ffd700!important;text-decoration:none;font-weight:800}
 
 </main>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
-</body>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    function showUpdate(worker){
+      if(document.getElementById('appUpdateBtn')) return;
+      const b=document.createElement('button');
+      b.id='appUpdateBtn'; b.textContent='🔄 Update Available — Tap to Update';
+      b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:999999;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border:0;border-radius:999px;padding:14px 22px;font-weight:800;font-size:15px;box-shadow:0 16px 40px rgba(0,0,0,.55);cursor:pointer';
+      b.onclick=()=>{ b.textContent='Updating...'; worker.postMessage({type:'SKIP_WAITING'}); };
+      document.body.appendChild(b);
+    }
+    if(reg.waiting) showUpdate(reg.waiting);
+    reg.addEventListener('updatefound',()=>{
+      const w=reg.installing;
+      w.addEventListener('statechange',()=>{ if(w.state==='installed' && navigator.serviceWorker.controller) showUpdate(w); });
+    });
+    setInterval(()=>reg.update(),60000);
+  });
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(refreshing) return; refreshing=true; location.reload(); });
+}
+</script></body>
 </html>
