@@ -150,9 +150,9 @@ loadClans();
 
 async function searchClan() {
 
-    const tag = document
+    const tag = (document
         .getElementById("search")
-        .value
+        ?.value || "")
         .trim()
         .replace("#", "")
         .toUpperCase();
@@ -174,7 +174,7 @@ async function searchClan() {
 
 document
 .getElementById("search")
-.addEventListener("keypress", function(e){
+?.addEventListener("keypress", function(e){
 
     if(e.key === "Enter"){
         searchClan();

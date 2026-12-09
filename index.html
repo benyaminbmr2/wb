@@ -243,23 +243,6 @@ document.getElementById("playerSearch").addEventListener("focus",loadPlayerSearc
 document.getElementById("playerSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchPlayer();});
 </script>
 
-
-<style>
-.clans-table-wrap{max-width:1100px;margin:10px auto 34px;padding:0 16px;overflow-x:auto}
-.clans-table-wrap table{width:100%;border-collapse:separate;border-spacing:0 10px;background:transparent}
-.clans-table-wrap thead th{background:linear-gradient(135deg,rgba(255,215,0,.92),rgba(255,140,0,.92));color:#111;padding:15px 12px;font-size:14px;letter-spacing:.4px;text-transform:uppercase}
-.clans-table-wrap thead th:first-child{border-radius:16px 0 0 16px}
-.clans-table-wrap thead th:last-child{border-radius:0 16px 16px 0}
-.clans-table-wrap tbody tr{background:linear-gradient(145deg,rgba(255,215,0,.10),rgba(255,255,255,.045));box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer;transition:.2s}
-.clans-table-wrap tbody tr:hover{transform:translateY(-2px);background:linear-gradient(145deg,rgba(255,215,0,.20),rgba(255,255,255,.07))}
-.clans-table-wrap tbody td{padding:15px 12px;color:#fff;border-top:1px solid rgba(255,215,0,.22);border-bottom:1px solid rgba(255,215,0,.22);text-align:center;font-size:15px}
-.clans-table-wrap tbody td:first-child{border-left:1px solid rgba(255,215,0,.22);border-radius:16px 0 0 16px;color:#ffd700;font-weight:900;font-size:18px}
-.clans-table-wrap tbody td:nth-child(2){color:#ffd700;font-weight:800;text-align:left}
-.clans-table-wrap tbody td:last-child{border-right:1px solid rgba(255,215,0,.22);border-radius:0 16px 16px 0}
-.clans-table-wrap .open-btn{border:none;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;font-weight:800;cursor:pointer;white-space:nowrap}
-@media(max-width:700px){.clans-table-wrap tbody td{padding:12px 8px;font-size:13px}.clans-table-wrap thead th{padding:12px 8px;font-size:12px}}
-</style>
-<div class="clans-table-wrap">
 <table>
     <thead>
         <tr>
@@ -276,7 +259,6 @@ document.getElementById("playerSearch").addEventListener("keydown",e=>{if(e.key=
 
     <tbody id="clansTable"></tbody>
 </table>
-</div>
 
 <br><div class="cool-line"></div>
 <section class="hero">
@@ -409,6 +391,6 @@ document.onclick = () => {
 
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script defer src="clash.js?v=2"></script>
+<script defer src="clash.js?v=3"></script>
 </body>
 </html>
