@@ -542,23 +542,23 @@ html::-webkit-scrollbar-thumb:hover{
 
 </head>
 <body>
-<button onclick="history.back()" class="back-btn">
+<a href="index.html" class="back-btn">
     🏆 Back To Top Clans
-</button>
+</a>
 
 <div id="clanInfo"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 
-const tag = new URLSearchParams(window.location.search).get("tag");
+const tag = (new URLSearchParams(window.location.search).get("tag") || "").replace("#","").trim().toUpperCase();
 
 fetch("clans.json")
 .then(r => r.json())
 .then(clans => {
 
     const clan = clans.find(c =>
-        c.tag.replace("#","") === tag.replace("#","")
+        c.tag.replace("#","").toUpperCase() === tag
     );
 
     if(!clan){
@@ -686,7 +686,11 @@ function getBadge(player){
         return "⚔️ Veteran";
     }
 
-    return "🔥 Active Player";
+    if((player.donations24h || 0) > 0 || player.donations > 0){
+        return "🔥 Active Player";
+    }
+
+    return "💤 Inactive";
 }
 
         membersCardsHTML += `
@@ -796,14 +800,14 @@ function getBadge(player){
 
         <hr>
 
-        <h2>🏆 Top Donator</h2>
+        <h2>🏆 Top Donator (All Time)</h2>
         <p>${topDonator.name} (${topDonator.donations})</p>
 
         <h2>🏆 Top Trophy Player</h2>
         <p>${topPlayer.name} (${topPlayer.trophies})</p>
 <div class="daily-champion-card">
 
-    <h2>👑 Daily Champion Clan 👑</h2>
+    <h2>👑 Daily Champion 👑</h2>
 
     <h1>
         ${topDonator24h?.name || "No Champion"}
@@ -848,7 +852,7 @@ ${topDonatorsHTML}
     </div>
 
     <div class="stat-card">
-        <div class="stat-title">👑 TOP DONATOR</div>
+        <div class="stat-title">👑 TOP DONATOR TODAY</div>
         <div class="stat-value">
             ${topDonator24h?.name || "Unknown"}
         </div>
@@ -888,7 +892,6 @@ new Chart(ctx, {
     data: {
         labels: [
             "Daily Donations",
-            "Total Donations",
             "Points",
             "War Wins",
             "Members"
@@ -898,7 +901,6 @@ new Chart(ctx, {
             label: clan.name,
             data: [
                 clanDonations24h,
-                clan.donations,
                 clan.points,
                 clan.warWins,
                 clan.members
@@ -950,7 +952,11 @@ fetch("donationHistory.json")
 
         options: {
 
-            responsive: true
+            responsive: true,
+
+            scales: {
+                y: { beginAtZero: true }
+            }
 
         }
 

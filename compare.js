@@ -16,13 +16,13 @@ fetch("clans.json")
 
     clan1.innerHTML += `
     <option value="${clan.tag}">
-        👑 ${clan.name} | Lv.${clan.level}
+        👑 ${clan.name} | Lv.${clan.level} | ${clan.tag}
     </option>
     `;
 
     clan2.innerHTML += `
     <option value="${clan.tag}">
-        👑 ${clan.name} | Lv.${clan.level}
+        👑 ${clan.name} | Lv.${clan.level} | ${clan.tag}
     </option>
     `;
 });
@@ -42,6 +42,11 @@ function compareClans(){
 
     const clan2 =
     clans.find(c => c.tag === tag2);
+
+    if(!clan1 || !clan2){
+        alert("Please select two clans first");
+        return;
+    }
     const result =
 document.getElementById("compareResult");
 
@@ -126,8 +131,7 @@ new Chart(ctx,{
         labels:[
             "Members",
             "Points",
-            "War Wins",
-            "Donations"
+            "War Wins"
         ],
 
         datasets:[
@@ -138,8 +142,7 @@ new Chart(ctx,{
                 data:[
                     clan1.members,
                     clan1.points,
-                    clan1.warWins,
-                    clan1.donations
+                    clan1.warWins
                 ]
             },
 
@@ -149,8 +152,7 @@ new Chart(ctx,{
                 data:[
                     clan2.members,
                     clan2.points,
-                    clan2.warWins,
-                    clan2.donations
+                    clan2.warWins
                 ]
             }
 

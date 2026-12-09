@@ -130,7 +130,8 @@ async function searchClan() {
         .getElementById("search")
         .value
         .trim()
-        .replace("#", "");
+        .replace("#", "")
+        .toUpperCase();
 
     if (!tag) return;
 
@@ -138,7 +139,7 @@ async function searchClan() {
     const clans = await response.json();
 
     const clan = clans.find(
-        c => c.tag.replace("#", "") === tag
+        c => c.tag.replace("#", "").toUpperCase() === tag
     );
 
     if (clan) {

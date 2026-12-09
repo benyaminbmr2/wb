@@ -83,24 +83,7 @@ async function loadTopPlayers() {
 
             if (player.townHall) {
 
-                const thImage = document.createElement("img");
-
-                thImage.className = "townhall-icon";
-
-                thImage.src =
-                    `images/townhall/th${player.townHall}.png`;
-
-                thImage.alt = `Town Hall ${player.townHall}`;
-
-                thImage.title = `Town Hall ${player.townHall}`;
-
-                thImage.onerror = function() {
-                    this.replaceWith(
-                        document.createTextNode(`TH${player.townHall}`)
-                    );
-                };
-
-                thCell.appendChild(thImage);
+                thCell.textContent = `🏰 TH${player.townHall}`;
 
             } else {
 

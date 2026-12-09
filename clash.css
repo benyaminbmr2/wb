@@ -2737,3 +2737,12 @@ th{
 
 }
 
+
+
+/* Top Players rank badge: keep it inside the table cell */
+.players-table .rank-badge{
+    position:static;
+    transform:none;
+    font-size:20px;
+    width:auto;
+}
