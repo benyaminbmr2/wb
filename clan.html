@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Clan details on World of Req: members, Town Halls, trophies, donations and clan statistics.">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://api-assets.clashofclans.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="castle-bg.jpg">
+<link rel="preload" as="fetch" href="clans-members-lite.json" crossorigin>
 
 <style>
 body{
@@ -611,7 +615,17 @@ canvas{max-width:920px!important;max-height:360px!important;margin:0 auto!import
 .war-score{color:#ffd700;font-size:34px;font-weight:900}
 .war-state{display:inline-block;margin-top:14px;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:9px 20px;font-weight:900}
 .war-card a{color:#ffd700;text-decoration:none}
-</style><link rel="manifest" href="manifest.json">
+</style><style>
+/* performance: keep look, cheaper paint on mobile */
+#clanInfo{min-height:70vh}
+.member-card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.chart-box{content-visibility:auto;contain-intrinsic-size:auto 440px}
+@media (max-width:768px){
+  body{background-attachment:scroll!important}
+  .member-card,.chart-box,.top-player-card,.war-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+</style>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffd700">
 </head>
 <body>
@@ -622,7 +636,6 @@ canvas{max-width:920px!important;max-height:360px!important;margin:0 auto!import
 
 <div id="clanInfo"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 
 const tag = (new URLSearchParams(window.location.search).get("tag") || "").replace("#","").trim().toUpperCase();
@@ -642,6 +655,7 @@ fetch("clans-members-lite.json")
     }
 
     const members = clan.membersData || [];
+    const clanLogo = (clan.logo || "").replace("/badges/512/", "/badges/200/");
 
     const topDonator =
         [...members]
@@ -799,7 +813,7 @@ function getBadge(player){
 
 
     <div class="card">
-        <img src="${clan.logo}" alt="${clan.name} logo" width="160" height="160" class="big-logo">
+        <img src="${clanLogo}" alt="${clan.name} logo" width="160" height="160" class="big-logo" fetchpriority="high" decoding="async">
         <h1>${clan.name}</h1>
         
         <div class="clan-description">
@@ -877,13 +891,13 @@ function getBadge(player){
           <h2>⚔️ Clan War</h2>
           <div class="war-vs">
             <div class="war-clan">
-              <img src="${clan.logo}" alt="${clan.name} logo" width="92" height="92">
+              <img src="${clanLogo}" alt="${clan.name} logo" width="92" height="92" loading="lazy" decoding="async">
               <div class="war-name">${clan.name}</div>
               <div class="war-tag">${clan.tag}</div>
             </div>
             <div class="war-score">⭐ ${clan.war.clanStars} - ${clan.war.opponent.stars} ⭐</div>
             <div class="war-clan">
-              <img src="${clan.war.opponent.logo}" alt="${clan.war.opponent.name} logo" width="92" height="92">
+              <img src="${(clan.war.opponent.logo || "").replace("/badges/512/", "/badges/200/")}" alt="${clan.war.opponent.name} logo" width="92" height="92" loading="lazy" decoding="async">
               <div class="war-name">${clan.war.opponent.name}</div>
               <div class="war-tag">${clan.war.opponent.tag} · Level ${clan.war.opponent.level || "-"}</div>
             </div>
@@ -961,7 +975,10 @@ ${topDonatorsHTML}
     </div>
 
 </div>
-    <table>
+${window.matchMedia("(max-width:768px)").matches ? `        <div class="mobile-members">
+        ${membersCardsHTML}
+    </div>
+` : `    <table>
 
         <thead>
             <tr>
@@ -982,10 +999,9 @@ ${topDonatorsHTML}
         </tbody>
 
     </table>
-        <div class="mobile-members">
-        ${membersCardsHTML}
-    </div>
+`}
     `;
+    const drawCharts = () => {
     const ctx = document.getElementById("clanChart");
 
 new Chart(ctx, {
@@ -1082,6 +1098,25 @@ fetch("donationHistory.json")
     });
 
 });
+    };
+    let chartStarted = false;
+    const startCharts = () => {
+        if (chartStarted) return;
+        chartStarted = true;
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/chart.js";
+        s.onload = drawCharts;
+        document.head.appendChild(s);
+    };
+    const chartBox = document.querySelector(".chart-box");
+    if (chartBox && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(entries => {
+            if (entries.some(e => e.isIntersecting)) { io.disconnect(); startCharts(); }
+        }, { rootMargin: "600px" });
+        io.observe(chartBox);
+    } else {
+        startCharts();
+    }
 });
 
 </script>
@@ -1099,8 +1134,8 @@ function copyTag(tag){
 
 </script>
 </main>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 <script>
+window.addEventListener('load',()=>{ setTimeout(()=>{
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(reg=>{
     function showUpdate(worker){
@@ -1121,5 +1156,6 @@ if('serviceWorker' in navigator){
   let refreshing=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(refreshing) return; refreshing=true; location.reload(); });
 }
+},1500); });
 </script></body>
 </html>
