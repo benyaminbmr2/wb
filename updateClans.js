@@ -372,11 +372,12 @@ allPlayers.sort(
 
 fs.writeFileSync(
     "players.json",
-    JSON.stringify(
-        allPlayers,
-        null,
-        2
-    )
+    JSON.stringify(allPlayers)
+);
+
+fs.writeFileSync(
+    "topplayers.json",
+    JSON.stringify(allPlayers.slice(0, 100))
 );
 
 fs.writeFileSync(
