@@ -301,7 +301,8 @@ async function loadPlayer() {
                 <div class="profile-stats">
                     <div class="stat-box">
                         <h3>🏰 Town Hall</h3>
-                        <p>${townHall || "-"}</p>
+                        ${townHall ? `<img src="images/townhall/th${townHall}.png" alt="Town Hall ${townHall}" title="Town Hall ${townHall}" style="width:84px;height:auto;display:block;margin:6px auto" onerror="this.style.display='none'">` : ""}
+                        <p>${townHall ? "TH" + townHall : "-"}</p>
                     </div>
                     <div class="stat-box">
                         <h3>⭐ Experience Level</h3>
