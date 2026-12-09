@@ -7,7 +7,6 @@
 <meta name="description" content="Clan details on World of Req: members, Town Halls, trophies, donations and clan statistics.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://api-assets.clashofclans.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="fetch" href="clans-members-lite.json" fetchpriority="high">
 
 <style>
@@ -657,6 +656,7 @@ fetch("clans-members-lite.json")
 
     const members = clan.membersData || [];
     const clanLogo = (clan.logo || "").replace("/badges/512/", "/badges/200/");
+    const clanLogoSmall = (clan.logo || "").replace("/badges/512/", "/badges/64/");
 
     const topDonator =
         [...members]
@@ -814,7 +814,7 @@ function getBadge(player){
 
 
     <div class="card">
-        <img src="${clanLogo}" alt="${clan.name} logo" width="160" height="160" class="big-logo" fetchpriority="low" decoding="async">
+        <img src="${clanLogoSmall}" data-full="${clanLogo}" alt="${clan.name} logo" width="160" height="160" class="big-logo" fetchpriority="low" decoding="async">
         <h1>${clan.name}</h1>
         
         <div class="clan-description">
@@ -1136,7 +1136,7 @@ function copyTag(tag){
 </script>
 </main>
 <script>
-window.addEventListener('load',()=>{ document.body.classList.add('bg-ready'); setTimeout(()=>{
+window.addEventListener('load',()=>{ setTimeout(()=>{ document.body.classList.add('bg-ready'); document.querySelectorAll('img[data-full]').forEach(i=>{i.src=i.dataset.full;}); },2500); setTimeout(()=>{
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(reg=>{
     function showUpdate(worker){
