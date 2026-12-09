@@ -29,6 +29,7 @@ if(fs.existsSync(dailyFile)){
     fs.readFileSync(dailyFile,"utf8")
   );
 }
+
 const clanTags = [
   "#8CQYYLVP",
   "#G0Q80CR9",
@@ -129,8 +130,8 @@ const clanTags = [
   "#2QGG08G09",
   "#2PPYCJPVY",
   "#JPPC8Q2Q",
-  "#2QJJ0PGQL",
-  "#2CQCVCVCV"
+  "#2QJJ0PGQL"
+
 ]
 
 async function updateClans() {
