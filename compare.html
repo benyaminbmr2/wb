@@ -407,6 +407,13 @@ canvas{max-width:100%!important}
 table a{color:#ffd700!important;text-decoration:none;font-weight:800}
 .stat-label,.label{color:#ffd700!important}
 </style>
+
+<style>
+.chart-container{height:440px!important;position:relative;max-width:900px;margin:30px auto}
+#compareChart{width:100%!important;height:400px!important}
+.hero-buttons a,.hero-buttons button,.hero-actions a,.hero-actions button{height:56px!important;min-height:56px!important;box-sizing:border-box!important}
+.back-btn{display:inline-flex!important;align-items:center;justify-content:center;margin:20px!important;position:relative!important;z-index:10!important}
+</style>
 </head>
 
 <body>
@@ -447,13 +454,9 @@ table a{color:#ffd700!important;text-decoration:none;font-weight:800}
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <div id="result"></div>
 
-<div class="chart-box">
 
-    <canvas id="compareChart" role="img" aria-label="Clan comparison chart"></canvas>
 
-</div>
-
-<script defer src="compare.js?v=2"></script>
+<script defer src="compare.js?v=3"></script>
 
 </main>
 </body>
