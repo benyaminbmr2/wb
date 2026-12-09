@@ -590,7 +590,11 @@ table a{color:#ffd700!important;text-decoration:none;font-weight:800}
 .hero-buttons a,.hero-buttons button,.hero-actions a,.hero-actions button{height:56px!important;min-height:56px!important;box-sizing:border-box!important}
 .back-btn{display:inline-flex!important;align-items:center;justify-content:center;margin:20px!important;position:relative!important;z-index:10!important}
 </style>
-</head>
+<style>
+canvas{max-width:920px!important;max-height:360px!important;margin:0 auto!important;display:block}
+.daily-champion-name{color:#fff!important;font-size:30px!important;font-weight:900!important;text-shadow:0 0 20px rgba(255,215,0,.55)}
+.daily-champion-card h2,.daily-champion-card h3{color:#ffd700!important}
+</style></head>
 <body>
 <main>
 <a href="index.html" class="back-btn">
@@ -955,12 +959,21 @@ new Chart(ctx, {
                 clan.points,
                 clan.warWins,
                 clan.members
-            ]
+            ],
+            backgroundColor: ["#ffd700","#ff8c00","#38bdf8","#34d399"],
+            borderRadius: 12,
+            maxBarThickness: 64
         }]
     },
 
     options: {
-        responsive: true
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins:{legend:{labels:{color:"#fff"}}},
+        scales:{
+            x:{ticks:{color:"#fff"},grid:{color:"rgba(255,255,255,.08)"}},
+            y:{beginAtZero:true,ticks:{color:"#fff"},grid:{color:"rgba(255,255,255,.08)"}}
+        }
     }
 });
 fetch("donationHistory.json")
@@ -995,7 +1008,13 @@ fetch("donationHistory.json")
 
                 tension: 0.4,
 
-                fill: true
+                fill: true,
+
+                borderColor: "#ffd700",
+                backgroundColor: "rgba(255,215,0,.16)",
+                pointBackgroundColor: "#ff8c00",
+                pointRadius: 3,
+                borderWidth: 3
 
             }]
 
@@ -1004,9 +1023,11 @@ fetch("donationHistory.json")
         options: {
 
             responsive: true,
-
+            maintainAspectRatio: false,
+            plugins:{legend:{labels:{color:"#fff"}}},
             scales: {
-                y: { beginAtZero: true }
+                x:{ticks:{color:"#fff",maxTicksLimit:8},grid:{color:"rgba(255,255,255,.08)"}},
+                y: { beginAtZero: true,ticks:{color:"#fff"},grid:{color:"rgba(255,255,255,.08)"} }
             }
 
         }
