@@ -1,20 +1,38 @@
-console.log("clash.js loaded");
+let clansPromise = null;
+let dailyPromise = null;
+
+function getClans(forceFresh = false) {
+    if (!clansPromise || forceFresh) {
+        clansPromise = fetch("clans-lite.json", { cache: "no-store" })
+            .then(r => r.ok ? r : fetch("clans.json"))
+            .then(r => r.json());
+    }
+    return clansPromise;
+}
+
+function getDaily() {
+    if (!dailyPromise) {
+        dailyPromise = fetch("daily-lite.json", { cache: "no-store" })
+            .then(r => r.ok ? r : fetch("dailyDonations.json"))
+            .then(r => r.json());
+    }
+    return dailyPromise;
+}
 
 async function loadClans() {
     try {
 
-        const response = await fetch("clans.json");
-        const clans = await response.json();
+        const clans = await getClans(true);
 
         const table = document.getElementById("clansTable");
         const cards = document.getElementById("clanCards");
 
-        table.innerHTML = "";
-        cards.innerHTML = "";
+        let tableHTML = "";
+        let cardsHTML = "";
 
         clans.forEach((clan, index) => {
 
-            table.innerHTML += `
+            tableHTML += `
             <tr onclick="openClan('${clan.tag}')" class="clickable-row">
                 <td>${index + 1}</td>
                 <td>${clan.name}</td>
@@ -45,7 +63,7 @@ else if(index === 2){
     rankHTML = "🥉";
 }
 
-    cards.innerHTML += `
+    cardsHTML += `
 
 <div class="clan-card" onclick="openClan('${clan.tag}')">
 
@@ -56,7 +74,10 @@ else if(index === 2){
     <img
     src="${clan.logo}"
     class="clan-logo"
-    alt="${clan.name}">
+    alt="${clan.name} logo"
+    loading="lazy"
+    width="80"
+    height="80">
 
     <div>
         <h2>${clan.name}</h2>
@@ -93,6 +114,9 @@ else if(index === 2){
 </div>
 `;
         });
+
+        table.innerHTML = tableHTML;
+        cards.innerHTML = cardsHTML;
 
     } catch (err) {
         console.error(err);
@@ -135,8 +159,7 @@ async function searchClan() {
 
     if (!tag) return;
 
-    const response = await fetch("clans.json");
-    const clans = await response.json();
+    const clans = await getClans();
 
     const clan = clans.find(
         c => c.tag.replace("#", "").toUpperCase() === tag
@@ -170,11 +193,7 @@ function goToTopClans() {
 }
 async function loadRealTimer() {
 
-    const response =
-    await fetch("dailyDonations.json");
-
-    const data =
-    await response.json();
+    const data = await getDaily();
 
     setInterval(() => {
 
@@ -205,11 +224,7 @@ loadRealTimer();
 
 async function loadDailyChampion() {
 
-    const response =
-    await fetch("dailyDonations.json");
-
-    const data =
-    await response.json();
+    const data = await getDaily();
 
     const players =
     Object.values(data.players);
@@ -246,11 +261,7 @@ loadDailyChampion();
 
 async function loadGlobalTopDonators() {
 
-    const response =
-    await fetch("dailyDonations.json");
-
-    const data =
-    await response.json();
+    const data = await getDaily();
 
     const players =
     Object.values(data.players);
@@ -293,11 +304,7 @@ loadGlobalTopDonators();
 
 async function loadTopClansToday(){
 
-    const response =
-    await fetch("clans.json");
-
-    const clans =
-    await response.json();
+    const clans = [...await getClans()];
 
     clans.sort(
         (a,b)=>
@@ -350,11 +357,7 @@ loadTopClansToday();
 
 async function loadDonationChart(){
 
-    const response =
-    await fetch("clans.json");
-
-    const clans =
-    await response.json();
+    const clans = [...await getClans()];
 
     clans.sort(
         (a,b)=>
@@ -401,17 +404,8 @@ loadDonationChart();
 
 async function loadHallOfFame(){
 
-    const clansResponse =
-    await fetch("clans.json");
-
-    const clans =
-    await clansResponse.json();
-
-    const dailyResponse =
-    await fetch("dailyDonations.json");
-
-    const dailyData =
-    await dailyResponse.json();
+    const clans = await getClans();
+    const dailyData = await getDaily();
 
     const players =
     Object.values(dailyData.players);
@@ -483,11 +477,7 @@ loadHallOfFame();
 
 async function loadActivityFeed(){
 
-    const response =
-    await fetch("clans.json");
-
-    const clans =
-    await response.json();
+    const clans = [...await getClans()];
 
     let activities = [];
 
