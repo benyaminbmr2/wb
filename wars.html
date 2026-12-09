@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Clan Wars | World of Req</title>
+<meta name="description" content="Live Clash of Clans clan wars on World of Req: see which donation clans are in war, their opponents, stars and destruction.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="clash.css?v=12">
+<style>
+body{padding:24px 16px 50px}
+.wars-wrap{max-width:1000px;margin:0 auto}
+.wars-title{text-align:center;font-size:38px}
+.wars-sub{text-align:center;color:#ddd}
+.war-card{margin:18px auto;background:linear-gradient(145deg,rgba(255,80,80,.14),rgba(10,15,40,.74));border:1px solid rgba(255,120,120,.5);border-radius:24px;padding:24px;text-align:center;box-shadow:0 18px 45px rgba(0,0,0,.45)}
+.war-vs{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.war-clan img{width:92px;height:92px;object-fit:contain}
+.war-name{color:#fff;font-size:22px;font-weight:900}
+.war-tag{color:#ddd}
+.war-score{color:#ffd700;font-size:34px;font-weight:900}
+.war-state{display:inline-block;margin-top:14px;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:9px 20px;font-weight:900}
+.war-card a{color:#ffd700;text-decoration:none}
+.back{display:inline-block;margin-bottom:18px}
+</style>
+</head>
+<body>
+<main class="wars-wrap">
+<a class="back" href="index.html"><button>⬅ Back To Home</button></a>
+<h1 class="wars-title">⚔️ Live Clan Wars</h1>
+<p class="wars-sub">Clans in war right now, their opponents, stars and destruction.</p>
+<div id="wars"><p style="text-align:center">Loading wars...</p></div>
+</main>
+<script>
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+fetch("clans-members-lite.json").then(r=>r.json()).then(clans=>{
+  const wars=clans.filter(c=>c.war&&c.war.opponent);
+  const box=document.getElementById("wars");
+  if(!wars.length){box.innerHTML='<div class="war-card"><h2>No clan is in war right now.</h2></div>';return;}
+  box.innerHTML=wars.map(c=>`
+    <div class="war-card">
+      <div class="war-vs">
+        <div class="war-clan">
+          <img src="${esc(c.logo)}" alt="${esc(c.name)} logo" width="92" height="92">
+          <div class="war-name"><a href="clan.html?tag=${encodeURIComponent(c.tag.replace("#",""))}">${esc(c.name)}</a></div>
+          <div class="war-tag">${esc(c.tag)}</div>
+        </div>
+        <div class="war-score">⭐ ${c.war.clanStars} - ${c.war.opponent.stars} ⭐</div>
+        <div class="war-clan">
+          <img src="${esc(c.war.opponent.logo)}" alt="${esc(c.war.opponent.name)} logo" width="92" height="92">
+          <div class="war-name">${esc(c.war.opponent.name)}</div>
+          <div class="war-tag">${esc(c.war.opponent.tag)} · Level ${c.war.opponent.level||"-"}</div>
+        </div>
+      </div>
+      <span class="war-state">${c.war.state==="inWar"?"🔥 War In Progress":c.war.state==="preparation"?"⏳ Preparation Day":"🏁 War Ended"} · ${c.war.teamSize} vs ${c.war.teamSize}</span>
+      <p>Destruction: ${Number(c.war.clanDestruction||0).toFixed(1)}% - ${Number(c.war.opponent.destruction||0).toFixed(1)}%</p>
+    </div>`).join("");
+}).catch(()=>{document.getElementById("wars").innerHTML='<div class="war-card"><h2>Wars could not load.</h2></div>';});
+</script>
+</body>
+</html>
