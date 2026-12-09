@@ -401,6 +401,33 @@ fs.writeFileSync(
 );
 
 fs.writeFileSync(
+  "clans-members-lite.json",
+  JSON.stringify(clans.map(clan => ({
+    name: clan.name,
+    tag: clan.tag,
+    description: clan.description,
+    level: clan.level,
+    members: clan.members,
+    points: clan.points,
+    warWins: clan.warWins,
+    donations: clan.donations,
+    donations24h: clan.donations24h || 0,
+    logo: clan.logo,
+    leader: clan.leader,
+    membersData: clan.membersData.map(member => ({
+      name: member.name,
+      tag: member.tag,
+      role: member.role,
+      townHall: member.townHall,
+      trophies: member.trophies,
+      donations: member.donations,
+      donations24h: member.donations24h || 0,
+      expLevel: member.expLevel
+    }))
+  })))
+);
+
+fs.writeFileSync(
   "daily-lite.json",
   JSON.stringify({
     lastReset: dailyData.lastReset,
