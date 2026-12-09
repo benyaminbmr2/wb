@@ -221,10 +221,10 @@ dailyData.players[playerTagFull]
   donations: playerResponse.data.donations || 0,
   expLevel: playerResponse.data.expLevel,
 
-  heroes: playerResponse.data.heroes || [],
-  troops: playerResponse.data.troops || [],
-  spells: playerResponse.data.spells || [],
-  heroEquipment: playerResponse.data.heroEquipment || []
+  heroes: (playerResponse.data.heroes || []).map(h => ({ name: h.name, level: h.level })),
+  troops: (playerResponse.data.troops || []).map(t => ({ name: t.name, level: t.level })),
+  spells: (playerResponse.data.spells || []).map(s => ({ name: s.name, level: s.level })),
+  heroEquipment: (playerResponse.data.heroEquipment || []).map(e => ({ name: e.name, level: e.level }))
 });
 
 
@@ -381,7 +381,7 @@ fs.writeFileSync(
 
 fs.writeFileSync(
   "clans.json",
-  JSON.stringify(clans, null, 2)
+  JSON.stringify(clans)
 );
 
 fs.writeFileSync(
