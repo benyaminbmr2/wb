@@ -432,6 +432,22 @@ clans.forEach(clan => {
     });
 });
 
+const searchClans = [...new Set(allPlayers.map(player => player.clanName))];
+
+fs.writeFileSync(
+    "player-search.json",
+    JSON.stringify({
+        clans: searchClans,
+        players: allPlayers.map(player => [
+            player.name,
+            player.tag,
+            player.townHall,
+            player.trophies,
+            searchClans.indexOf(player.clanName)
+        ])
+    })
+);
+
 fs.writeFileSync(
     "player-index.json",
     JSON.stringify(playerIndex)

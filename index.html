@@ -128,7 +128,81 @@ h1{
         Search
     </button>
 
-</div> 
+</div>
+
+<style>
+.player-search-wrap{max-width:760px;margin:18px auto 26px;padding:0 16px;position:relative;z-index:30}
+.player-search-card{background:linear-gradient(145deg,rgba(255,215,0,.14),rgba(255,255,255,.05));border:1px solid rgba(255,215,0,.45);border-radius:22px;padding:18px;box-shadow:0 18px 45px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+.player-search-title{margin:0 0 6px;color:#ffd700;font-size:24px;text-align:center}
+.player-search-sub{margin:0 0 14px;color:#ddd;text-align:center;font-size:14px}
+.player-search-row{display:flex;gap:10px}
+.player-search-row input{flex:1;min-width:0;padding:15px 18px;border-radius:999px;border:1px solid rgba(255,215,0,.5);background:rgba(0,0,0,.55);color:#fff;font-size:16px;outline:none}
+.player-search-row input:focus{border-color:#ffd700;box-shadow:0 0 0 4px rgba(255,215,0,.18)}
+.player-search-row button{padding:15px 24px;border:none;border-radius:999px;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;font-weight:800;cursor:pointer}
+.player-results{margin-top:14px;display:grid;gap:10px}
+.player-result{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 14px;transition:.2s}
+.player-result:hover{border-color:#ffd700;transform:translateY(-2px)}
+.player-result img{width:52px;height:50px;object-fit:contain}
+.player-result b{color:#ffd700;font-size:17px}
+.player-result small{display:block;color:#ccc;margin-top:3px}
+.player-result .trophies{margin-left:auto;color:#ffd700;font-weight:800;white-space:nowrap}
+.player-search-empty{color:#ddd;text-align:center;margin:8px 0 2px}
+@media(max-width:560px){.player-search-row{flex-direction:column}.player-search-row button{width:100%}}
+</style>
+<div class="player-search-wrap">
+  <div class="player-search-card">
+    <h2 class="player-search-title">👑 Player Search</h2>
+    <p class="player-search-sub">Search any warrior by name or player tag</p>
+    <div class="player-search-row">
+      <input type="text" id="playerSearch" placeholder="🔍 Search player name or tag..." aria-label="Search player by name or tag" autocomplete="off">
+      <button type="button" onclick="searchPlayer()">Search</button>
+    </div>
+    <div id="playerResults" class="player-results"></div>
+  </div>
+</div>
+<script>
+let playerSearchData=null;
+let playerSearchPromise=null;
+function escapePlayerHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadPlayerSearch(){
+  if(playerSearchData) return playerSearchData;
+  if(!playerSearchPromise){
+    playerSearchPromise=fetch("player-search.json").then(r=>{if(!r.ok)throw new Error("load failed");return r.json();}).then(data=>{playerSearchData=data;return data;});
+  }
+  return playerSearchPromise;
+}
+async function renderPlayerResults(){
+  const input=document.getElementById("playerSearch");
+  const box=document.getElementById("playerResults");
+  const q=input.value.trim().toLowerCase().replace(/^#/,"");
+  if(q.length<2){box.innerHTML="";return;}
+  box.innerHTML='<p class="player-search-empty">Searching warriors...</p>';
+  try{
+    const data=await loadPlayerSearch();
+    const matches=data.players.filter(p=>p[0].toLowerCase().includes(q)||p[1].toLowerCase().replace("#","").includes(q)).slice(0,8);
+    if(!matches.length){box.innerHTML='<p class="player-search-empty">No player found. Try another name or tag.</p>';return;}
+    box.innerHTML=matches.map(p=>{
+      const tag=p[1].replace("#","");
+      const th=Math.max(1,Math.min(19,Number(p[2])||1));
+      return `<a class="player-result" href="player.html?tag=${encodeURIComponent(tag)}">
+        <img src="images/townhall/th${th}.png" alt="Town Hall ${th}" width="52" height="50" loading="lazy">
+        <span><b>${escapePlayerHTML(p[0])}</b><small>${escapePlayerHTML(p[1])} · TH${th} · ${escapePlayerHTML(data.clans[p[4]]||"No Clan")}</small></span>
+        <span class="trophies">🏆 ${Number(p[3]||0).toLocaleString()}</span>
+      </a>`;
+    }).join("");
+  }catch(e){
+    box.innerHTML='<p class="player-search-empty">Player search could not load. Please try again.</p>';
+  }
+}
+async function searchPlayer(){
+  await renderPlayerResults();
+  const first=document.querySelector("#playerResults .player-result");
+  if(first) window.location.href=first.href;
+}
+document.getElementById("playerSearch").addEventListener("input",renderPlayerResults);
+document.getElementById("playerSearch").addEventListener("focus",loadPlayerSearch);
+document.getElementById("playerSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchPlayer();});
+</script>
 
 <table>
     <thead>
