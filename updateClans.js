@@ -385,6 +385,38 @@ fs.writeFileSync(
 );
 
 fs.writeFileSync(
+  "clans-lite.json",
+  JSON.stringify(clans.map(clan => ({
+    name: clan.name,
+    tag: clan.tag,
+    level: clan.level,
+    members: clan.members,
+    points: clan.points,
+    warWins: clan.warWins,
+    donations: clan.donations,
+    donations24h: clan.donations24h || 0,
+    logo: clan.logo,
+    leader: clan.leader
+  })))
+);
+
+fs.writeFileSync(
+  "daily-lite.json",
+  JSON.stringify({
+    lastReset: dailyData.lastReset,
+    players: Object.fromEntries(
+      Object.values(dailyData.players)
+        .sort((a, b) => (b.donations24h || 0) - (a.donations24h || 0))
+        .slice(0, 10)
+        .map((player, index) => [index, {
+          name: player.name,
+          donations24h: player.donations24h || 0
+        }])
+    )
+  })
+);
+
+fs.writeFileSync(
   dailyFile,
   JSON.stringify(dailyData, null, 2)
 );
