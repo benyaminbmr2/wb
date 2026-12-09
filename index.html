@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="clash.css">
 </head>
 <body>
+<main>
 <img src="logo.png" alt="World of Req logo" width="120" height="120" class="site-logo">
 <div id="dailyChampion" class="daily-champion">
     Loading Daily Champion...
@@ -82,6 +83,19 @@ h1{
     background:#334155;
     padding:10px;
     border-radius:10px;
+}
+
+/* Reserve space for live sections to prevent layout shift */
+#dailyChampion{min-height:150px}
+#hallOfFame{min-height:190px}
+#activityFeed{min-height:430px}
+#globalTopDonators{min-height:230px}
+#globalTopClans{min-height:580px}
+#donationChart{height:320px}
+#clanCards{min-height:15000px}
+@media(max-width:768px){
+    #hallOfFame{min-height:520px}
+    #clanCards{min-height:34000px}
 }
 </style>
 
@@ -197,6 +211,7 @@ share strategies, recruit players and build your empire.
 </div>
 </section>
 </p>
+</main>
 <button id="menuBtn" aria-label="Open about menu">⋮</button>
 
 
