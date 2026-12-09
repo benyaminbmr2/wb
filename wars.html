@@ -22,6 +22,8 @@ body{padding:24px 16px 50px}
 .war-card a{color:#ffd700;text-decoration:none}
 .back{display:inline-block;margin-bottom:18px}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd700">
 </head>
 <body>
 <main class="wars-wrap">
@@ -56,5 +58,6 @@ fetch("clans-members-lite.json").then(r=>r.json()).then(clans=>{
     </div>`).join("");
 }).catch(()=>{document.getElementById("wars").innerHTML='<div class="war-card"><h2>Wars could not load.</h2></div>';});
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>

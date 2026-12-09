@@ -1,0 +1,14 @@
+{
+  "name": "World of Req",
+  "short_name": "World of Req",
+  "description": "Top Clash of Clans donation clan ranking, live wars, top players and daily champions.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b1d",
+  "theme_color": "#ffd700",
+  "icons": [
+    { "src": "favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

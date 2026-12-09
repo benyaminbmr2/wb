@@ -12,6 +12,8 @@
 
 <link rel="stylesheet" href="clash.css?v=11">
 
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd700">
 </head>
 
 <body>
@@ -275,6 +277,7 @@ function updateTopThree(players) {
 </script>
 
 </main>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 
 </html>

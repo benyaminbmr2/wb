@@ -22,7 +22,9 @@
 .hero-buttons a,.hero-buttons button,.hero-actions a,.hero-actions button{height:56px!important;min-height:56px!important;box-sizing:border-box!important}
 .back-btn{display:inline-flex!important;align-items:center;justify-content:center;margin:20px!important;position:relative!important;z-index:10!important}
 </style>
-<style>.hero-buttons .topplayers-btn,.hero-actions .topplayers-btn{transform:none!important;margin:0!important;vertical-align:middle!important}.hero-buttons,.hero-actions{align-items:center!important}</style></head>
+<style>.hero-buttons .topplayers-btn,.hero-actions .topplayers-btn{transform:none!important;margin:0!important;vertical-align:middle!important}.hero-buttons,.hero-actions{align-items:center!important}</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd700">
+</head>
 <body>
 <main>
 <img src="logo.png" alt="World of Req logo" width="120" height="120" class="site-logo">
@@ -416,5 +418,6 @@ document.onclick = () => {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script defer src="clash.js?v=3"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>

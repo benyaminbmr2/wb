@@ -159,6 +159,8 @@ body {
 
 </style>
 
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd700">
 </head>
 
 <body>
@@ -343,5 +345,6 @@ loadPlayer();
 </script>
 
 </main>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>

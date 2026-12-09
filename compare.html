@@ -414,7 +414,9 @@ table a{color:#ffd700!important;text-decoration:none;font-weight:800}
 .hero-buttons a,.hero-buttons button,.hero-actions a,.hero-actions button{height:56px!important;min-height:56px!important;box-sizing:border-box!important}
 .back-btn{display:inline-flex!important;align-items:center;justify-content:center;margin:20px!important;position:relative!important;z-index:10!important}
 </style>
-<style>#result:empty{display:none!important}.chart-container{height:380px!important;max-width:860px!important}</style></head>
+<style>#result:empty{display:none!important}.chart-container{height:380px!important;max-width:860px!important}</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd700">
+</head>
 
 <body>
 <main>
@@ -459,5 +461,6 @@ table a{color:#ffd700!important;text-decoration:none;font-weight:800}
 <script defer src="compare.js?v=3"></script>
 
 </main>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>
