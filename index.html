@@ -109,6 +109,21 @@ h1{
     <canvas id="donationChart" role="img" aria-label="Donation growth chart for top clans today"></canvas>
 
 </div>
+
+<style>
+#clanCards{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;gap:16px}
+#clanCards .clan-card{position:relative;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(145deg,rgba(255,215,0,.13),rgba(10,15,40,.72));border:1px solid rgba(255,215,0,.42);border-radius:24px;padding:20px 22px;box-shadow:0 18px 45px rgba(0,0,0,.45);backdrop-filter:blur(10px);cursor:pointer;transition:.25s;overflow:hidden}
+#clanCards .clan-card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,215,0,.10),transparent);transform:translateX(-100%);transition:.6s;pointer-events:none}
+#clanCards .clan-card:hover{transform:translateY(-4px);border-color:#ffd700;box-shadow:0 24px 55px rgba(0,0,0,.55),0 0 28px rgba(255,215,0,.18)}
+#clanCards .clan-card:hover::before{transform:translateX(100%)}
+#clanCards .rank-badge{position:static!important;transform:none!important;font-size:22px;font-weight:900;color:#ffd700;min-width:52px;text-align:center}
+#clanCards .clan-logo{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+#clanCards .clan-card h2{margin:0;color:#ffd700;font-size:25px;text-shadow:0 0 18px rgba(255,215,0,.35)}
+#clanCards .clan-card p{margin:5px 0 0;color:#ddd;font-size:14px}
+#clanCards .stat{background:rgba(0,0,0,.48);border:1px solid rgba(255,215,0,.28);border-radius:14px;padding:10px 14px;color:#fff;font-weight:700;font-size:14px}
+#clanCards .achievement{margin-left:auto;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:10px 16px;font-weight:900;font-size:14px;white-space:nowrap}
+@media(max-width:700px){#clanCards .clan-card{gap:12px;padding:16px}#clanCards .clan-logo{width:64px;height:64px}#clanCards .clan-card h2{font-size:20px}#clanCards .achievement{margin-left:0}}
+</style>
 <div id="clanCards"></div>
 
 <h2 class="h-w">
