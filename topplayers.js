@@ -23,7 +23,8 @@ async function loadTopPlayers() {
 
         const sortedPlayers = players
             .filter(p => p && p.name && Number.isFinite(Number(p.trophies)))
-            .sort((a, b) => Number(b.trophies) - Number(a.trophies));
+            .sort((a, b) => Number(b.trophies) - Number(a.trophies))
+            .slice(0, 100);
 
         tbody.innerHTML = "";
 
