@@ -361,7 +361,7 @@ document.getElementById("playerSearch").addEventListener("keydown",e=>{if(e.key=
         </button>
 
         <a href="bases.html" class="compare-btn-hero">🏰 Bases</a><a href="wars.html" class="compare-btn-hero">⚔️ Live Wars</a>
-        <a href="guide.html" class="compare-btn-hero">📖 Guide</a>
+        <a href="guide.html" class="compare-btn-hero">📖 Guide</a><a href="bestplayer.html" class="compare-btn-hero">👑 Best Player</a><a href="compare-players.html" class="compare-btn-hero">⚔️ Compare Players</a>
         <a href="compare.html" class="compare-btn-hero">
             ⚔️ Compare Clans
         </a>
@@ -488,7 +488,7 @@ if('serviceWorker' in navigator){
 }
 </script><script>
 (function(){
- const CURRENT="1796903152";
+ const CURRENT="1796941148";
  function show(){
   if(document.getElementById('appUpdateBtn'))return;
   const b=document.createElement('button');b.id='appUpdateBtn';b.textContent='🔄 Update Available — Tap to Update';
@@ -502,5 +502,5 @@ if('serviceWorker' in navigator){
  check();setInterval(check,10000);
  window.addEventListener('pageshow',check);window.addEventListener('focus',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
 })();
-</script></body>
+</script><script>(function(){try{fetch('clans-lite.json').then(r=>r.json()).then(clans=>{if(!clans||!clans.length)return;const top=clans[0];const prev=localStorage.getItem('wor_top_clan');if(prev&&prev!==top.tag){const b=document.createElement('div');b.textContent='👑 New #1 clan: '+top.name+' — the crown changed hands!';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:18px;z-index:999998;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px;box-shadow:0 16px 40px rgba(0,0,0,.55);max-width:92vw;text-align:center;cursor:pointer';b.onclick=()=>b.remove();document.body.appendChild(b);setTimeout(()=>b.remove(),12000);}localStorage.setItem('wor_top_clan',top.tag);}).catch(()=>{});}catch(e){}})();</script></body>
 </html>
