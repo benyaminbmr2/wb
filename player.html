@@ -392,7 +392,7 @@ if('serviceWorker' in navigator){
 },1500); });
 </script><script>
 (function(){
- const CURRENT="1796886947";
+ const CURRENT="1796887098";
  function show(){
   if(document.getElementById('appUpdateBtn'))return;
   const b=document.createElement('button');b.id='appUpdateBtn';b.textContent='🔄 Update Available — Tap to Update';
@@ -403,8 +403,8 @@ if('serviceWorker' in navigator){
  async function check(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();if(d.version&&d.version!==CURRENT)show();}catch(e){}
  }
- check();setInterval(check,30000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+ check();setInterval(check,10000);
+ window.addEventListener('pageshow',check);window.addEventListener('focus',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
 })();
 </script></body>
 </html>
