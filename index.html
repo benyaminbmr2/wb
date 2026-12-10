@@ -87,6 +87,21 @@ canvas{max-height:300px!important}
     ⏳ Daily Reset:
     <span id="countdown">24:00:00</span>
 </div>
+<style>
+#clanOfWeek .cow-row{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.48);border:1px solid rgba(255,215,0,.28);border-radius:14px;padding:10px 14px;text-decoration:none;color:#fff;text-align:left}
+#clanOfWeek .cow-row:hover{border-color:#ffd700}
+#clanOfWeek .cow-rank{font-size:20px;font-weight:900;color:#ffd700;min-width:34px;text-align:center}
+#clanOfWeek .cow-logo{width:52px;height:52px;object-fit:contain}
+#clanOfWeek .cow-name{font-weight:800;color:#ffd700;font-size:16px}
+#clanOfWeek .cow-tag{font-size:13px;color:#ddd}
+#clanOfWeek .cow-gain{margin-left:auto;font-weight:800;color:#fff;white-space:nowrap;font-size:14px}
+@media(max-width:700px){#clanOfWeek .cow-gain{font-size:12px}}
+</style>
+<div id="clanOfWeek" class="daily-champion" style="display:none">
+  <div style="font-size:16px;letter-spacing:1px;color:#ffd700;font-weight:900">🏆 CLAN OF THE WEEK</div>
+  <div id="clanOfWeekBody" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">Loading Clan of the Week...</div>
+  <div id="clanOfWeekNote" style="font-size:12px;color:#bbb;margin-top:10px">7-day donation gain, from donation-history snapshots.</div>
+</div>
 <h1 id="topClans">
     <span class="trophy">🏆</span>
     <span class="top">TOP Clans</span>
@@ -488,7 +503,7 @@ if('serviceWorker' in navigator){
 }
 </script><script>
 (function(){
- const CURRENT="1796941936";
+ const CURRENT="1796944009";
  function show(){
   if(document.getElementById('appUpdateBtn'))return;
   const b=document.createElement('button');b.id='appUpdateBtn';b.textContent='🔄 Update Available — Tap to Update';
@@ -502,5 +517,32 @@ if('serviceWorker' in navigator){
  check();setInterval(check,10000);
  window.addEventListener('pageshow',check);window.addEventListener('focus',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
 })();
-</script><script>(function(){try{fetch('clans-lite.json').then(r=>r.json()).then(clans=>{if(!clans||!clans.length)return;const top=clans[0];const prev=localStorage.getItem('wor_top_clan');if(prev&&prev!==top.tag){const b=document.createElement('div');b.textContent='👑 New #1 clan: '+top.name+' — the crown changed hands!';b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:18px;z-index:999998;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px;box-shadow:0 16px 40px rgba(0,0,0,.55);max-width:92vw;text-align:center;cursor:pointer';b.onclick=()=>b.remove();document.body.appendChild(b);setTimeout(()=>b.remove(),12000);}localStorage.setItem('wor_top_clan',top.tag);}).catch(()=>{});}catch(e){}})();</script></body>
+</script><script>(function(){try{
+Promise.all([fetch('clans-lite.json').then(r=>r.json()),fetch('donationHistory.json').then(r=>r.json())]).then(([clans,hist])=>{
+if(!clans||!clans.length||!hist)return;
+let latest='';Object.values(hist).forEach(v=>v.forEach(e=>{if(e.date>latest)latest=e.date;}));
+if(!latest)return;
+const ld=new Date(latest+'T00:00:00Z');const start=new Date(ld.getTime()-7*86400000).toISOString().slice(0,10);
+const rows=[];
+clans.forEach(c=>{const v=(hist[c.tag]||[]).slice().sort((a,b)=>a.date<b.date?-1:1).filter(e=>e.date>=start);
+if(v.length<2)return;const gain=v[v.length-1].donations-v[0].donations;if(gain>0)rows.push({c,gain});});
+if(!rows.length)return;
+rows.sort((a,b)=>b.gain-a.gain);
+const top=rows.slice(0,3);
+const medals=['🥇','🥈','🥉'];
+const body=document.getElementById('clanOfWeekBody');
+body.innerHTML='';
+top.forEach((r,i)=>{const a=document.createElement('a');a.className='cow-row';a.href='clan.html?tag='+encodeURIComponent(r.c.tag.replace('#',''));
+const logo=(r.c.logo||'').replace('/badges/512/','/badges/70/');
+a.innerHTML='<span class="cow-rank">'+medals[i]+'</span><img class="cow-logo" src="'+logo+'" alt="" loading="lazy"><span><span class="cow-name"></span><br><span class="cow-tag">'+r.c.tag+'</span></span><span class="cow-gain">+'+r.gain.toLocaleString('en-US')+' in 7d</span>';
+a.querySelector('.cow-name').textContent=r.c.name;body.appendChild(a);});
+document.getElementById('clanOfWeekNote').textContent='7-day donation gain · '+start+' → '+latest+' · from donation-history snapshots. Where a clan has fewer snapshots, its gain covers a shorter window.';
+document.getElementById('clanOfWeek').style.display='';
+}).catch(()=>{});
+}catch(e){}})();</script><script>(function(){try{fetch('clans-lite.json').then(r=>r.json()).then(clans=>{if(!clans||!clans.length)return;const top=clans[0];const prev=localStorage.getItem('wor_top_clan');let prevTop10=[];try{prevTop10=JSON.parse(localStorage.getItem('wor_top10')||'[]');}catch(e){}
+const msgs=[];
+if(prev&&prev!==top.tag)msgs.push('👑 New #1 clan: '+top.name+' — the crown changed hands!');
+if(prevTop10.length){clans.slice(0,10).forEach(c=>{if(!prevTop10.includes(c.tag))msgs.push('⬆️ '+c.name+' entered the Top 10!');});}
+if(msgs.length){const b=document.createElement('div');b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:18px;z-index:999998;background:linear-gradient(135deg,#ffd700,#ff8c00);color:#111;border-radius:999px;padding:13px 20px;font-weight:800;font-size:15px;box-shadow:0 16px 40px rgba(0,0,0,.55);max-width:92vw;text-align:center;cursor:pointer';msgs.forEach((m,i)=>{if(i){b.appendChild(document.createElement('br'));}const s=document.createElement('span');s.textContent=m;b.appendChild(s);});b.onclick=()=>b.remove();document.body.appendChild(b);setTimeout(()=>b.remove(),12000);}
+localStorage.setItem('wor_top_clan',top.tag);localStorage.setItem('wor_top10',JSON.stringify(clans.slice(0,10).map(c=>c.tag)));}).catch(()=>{});}catch(e){}})();</script></body>
 </html>
