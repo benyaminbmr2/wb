@@ -14,7 +14,7 @@
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffd700">
-</head>
+<script>(function(){const f=window.fetch;window.fetch=async function(...a){const r=await f(...a);try{const u=String(a[0]);if(u.includes('.json')){const t=await r.clone().text();if(t.includes('/badges/512/'))return new Response(t.split('/badges/512/').join('/badges/70/'),{status:r.status,headers:r.headers});}}catch(e){}return r;};})();</script><style>@media(max-width:820px){*{transition:none!important}html{scroll-behavior:auto!important}img{content-visibility:auto}}</style></head>
 
 <body>
 <main>
