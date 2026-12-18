@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-18",
+    "name": "somefilipinoguy",
+    "donations": 932784
+  },
+  {
     "date": "2026-12-17",
     "name": "somefilipinoguy",
     "donations": 768623
@@ -143,10 +148,5 @@
     "date": "2026-09-07",
     "name": "amirdelavari",
     "donations": 61391
-  },
-  {
-    "date": "2026-08-31",
-    "name": "LKSZ I Raptoruz",
-    "donations": 3530589
   }
 ]
