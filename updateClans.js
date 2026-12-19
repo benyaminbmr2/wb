@@ -44,7 +44,6 @@ const clanTags = [
   "#VVJCY9J",
   "#PR8C9JRL",
   "#LGV0CCRR",
-  "#2CQCVCVCV",
   "#2LLJPCUJ2",
   "#C09PYRPQ",
   "#2L90VC9L0",
