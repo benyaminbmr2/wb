@@ -32,6 +32,7 @@ if(fs.existsSync(dailyFile)){
 
 
 const clanTags = [
+  "#2LGUCUYQC",
   "#8CQYYLVP",
   "#G0Q80CR9",
   "#2YU9YPQUL",
