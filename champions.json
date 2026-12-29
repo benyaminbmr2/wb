@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-29",
+    "name": "ibungo",
+    "donations": 567774
+  },
+  {
     "date": "2026-12-27",
     "name": "|•Dv.✨Nyze福 •|",
     "donations": 726084
@@ -143,10 +148,5 @@
     "date": "2026-10-22",
     "name": "Terminator",
     "donations": 2915847
-  },
-  {
-    "date": "2026-10-13",
-    "name": "Clasher",
-    "donations": 1676772
   }
 ]
