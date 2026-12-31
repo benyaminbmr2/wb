@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-31",
+    "name": "ibungo",
+    "donations": 1050472
+  },
+  {
     "date": "2026-12-30",
     "name": "ibungo",
     "donations": 914240
@@ -143,10 +148,5 @@
     "date": "2026-11-03",
     "name": "AmìrDelavarí",
     "donations": 619722
-  },
-  {
-    "date": "2026-10-29",
-    "name": "DARCY",
-    "donations": 3169018
   }
 ]
